@@ -483,6 +483,10 @@ body::after{display:none}
 /* calmer, plainer sections, like big apps' own sites */
 .fc::after{opacity:.35}
 .badge i::after{animation-duration:3s}
+/* v13: an h2 outside the scroll reveal (founder card, 404) shows its words at once */
+.h2:not(.rv) .hw{transform:none;opacity:1;clip-path:none}
+/* v13: keep the language label for screen readers only (it showed at the top left on laptops) */
+.lang .skip{left:auto;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 /* round 15: light theme, clean and white like TikTok's own site */
 :root{--bg:#FFFFFF;--bg2:#F5FAF7;--card:#FFFFFF;--line:rgba(16,24,20,.08);--line2:rgba(16,24,20,.16);--ink:#101814;--ink2:#44524A;--ink3:#66756C;--accent:#00843C;--accent2:#E0007A;color-scheme:light;--shadow:0 0 0 1px rgba(16,24,20,.07),0 18px 40px -26px rgba(10,70,40,.28)}
 body{background:#fff}
@@ -567,3 +571,34 @@ body{background:#fff}
 .lsug .y{background:linear-gradient(135deg,#00A846,#00843C);color:#fff}
 .lsug .n{background:rgba(16,24,20,.06);color:var(--ink2)}
 @media (prefers-reduced-motion:reduce){.lsug{transition:none}.nomail.show{animation:none}}
+/* v13: share row of app buttons */
+.share .sh-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 8px;margin:24px auto 0;max-width:420px}
+.sb{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;background:none;font:inherit;color:var(--ink2);font-size:12.5px;font-weight:550;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sb[hidden]{display:none}
+.sb .si{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;color:#fff;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.sb .si svg{width:25px;height:25px}
+.sb:hover .si,.sb:focus-visible .si{transform:translateY(-3px)}
+.sb:focus-visible{outline:none}.sb:focus-visible .si{box-shadow:0 0 0 3px var(--bg,#08070C),0 0 0 5px #4FD488}
+.s-wa .si{background:#25D366}
+.s-ig .si{background:radial-gradient(circle at 30% 107%,#FDD571 0%,#FD8D32 22%,#E1306C 50%,#C13584 70%,#833AB4 100%)}
+.s-sc .si{background:#FFFC00;color:#111}
+.s-tg .si{background:#229ED9}
+.s-fb .si{background:#1877F2}
+.s-x .si{background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.s-ln .si,.s-more .si{background:rgba(0,200,83,.16);color:#9BE8BC}
+.sb.ok .si{background:#16A34A;color:#fff}
+.sh-toast{margin:18px 0 0;min-height:20px;font-size:14px;color:#86EFAC;opacity:0;transition:opacity .5s}
+.sh-toast.on{opacity:1}
+@media (max-width:380px){.share .sh-row{gap:14px 4px}.sb .si{width:48px;height:48px}}
+.s-ln .si,.s-more .si{background:#E6F8EE;color:#007A37}
+.s-x .si{box-shadow:none}
+.sh-toast{color:#12823F}
+/* v14: new green logo. Hero tiles in the logo's green, pink and cream */
+.hx .tl.g0{background:linear-gradient(160deg,#2FD877,#00A846)}
+.hx .tl.g1{background:linear-gradient(160deg,#FF8CC6,#FF0088)}
+.hx .tl.g2{background:linear-gradient(160deg,#7BE3A6,#00B84A)}
+.hx .tl.g3{background:linear-gradient(160deg,#FFF4E0,#FFE2B8)}
+.hx .tl.g3 .ico{color:rgba(224,0,122,.6)}
+.hx .tl.g4{background:linear-gradient(160deg,#FFB3D9,#FF4FA6)}
+.hx .tl.g5{background:linear-gradient(160deg,#F1FBF5,#DDF7E8)}
+.badge{color:#0B5A2E}

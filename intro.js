@@ -1,0 +1,1 @@
+(function(){var h=document.documentElement;h.classList.add('js');try{if(sessionStorage.getItem('fly_intro')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('seen')}else{sessionStorage.setItem('fly_intro','1')}}catch(e){}})();

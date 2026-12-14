@@ -487,6 +487,9 @@ body::after{display:none}
 .h2:not(.rv) .hw{transform:none;opacity:1;clip-path:none}
 /* v13: keep the language label for screen readers only (it showed at the top left on laptops) */
 .lang .skip{left:auto;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* waitlist heading: keep words on one line where they fit */
+.wl .in>.h2,.wl .in>.sub{align-self:stretch;margin-left:auto;margin-right:auto}
 /* round 15: light theme, clean and white like TikTok's own site */
 :root{--bg:#FFFFFF;--bg2:#F5FAF7;--card:#FFFFFF;--line:rgba(16,24,20,.08);--line2:rgba(16,24,20,.16);--ink:#101814;--ink2:#44524A;--ink3:#66756C;--accent:#00843C;--accent2:#E0007A;color-scheme:light;--shadow:0 0 0 1px rgba(16,24,20,.07),0 18px 40px -26px rgba(10,70,40,.28)}
 body{background:#fff}

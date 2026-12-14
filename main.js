@@ -23,10 +23,10 @@ if(intro){
 }
 
 /* language */
-var T=window.FLY_T,cur='hi-Latn';
+var T=window.FLY_T,cur='en';
 function words(el,txt,start){el.innerHTML=txt.split(/\s+/).map(function(w,i){return '<span class="w" style="--i:'+(start+i)+'">'+w+'</span>';}).join(' ');}
 function setLang(l){
-  if(!T||!T[l])l='hi-Latn';cur=l;var t=T[l];h.lang=l;
+  if(!T||!T[l])l='en';cur=l;var t=T[l];h.lang=l;
   d.querySelectorAll('[data-t]').forEach(function(el){
     var k=el.getAttribute('data-t'),v=t[k];if(v==null)return;
     if(el.hasAttribute('data-w')){words(el,v,k==='h1b'?String(t.h1a).split(/\s+/).length:0);}else{el.innerHTML=v;}
@@ -128,18 +128,24 @@ if(!matchMedia('(pointer:coarse)').matches){btn.addEventListener('click',functio
 /* v12: share with friends, email fallback, language suggestion */
 (function(){
 var d=document,T=window.FLY_T;
-function cur(){var s=d.getElementById('lang');return (s&&s.value)||'hi-Latn';}
+function cur(){var s=d.getElementById('lang');return (s&&s.value)||'en';}
 function t(k,f){var l=cur();return (T&&T[l]&&T[l][k])||f;}
 var URL_='https://flyikes.in/';
-function msg(){return t('shMsg',"India ka apna social media aa raha hai: Flyikes. Waitlist join karo:");}
-var wa=d.querySelector('[data-share="wa"]');
-function setWa(){if(wa)wa.href='https://wa.me/?text='+encodeURIComponent(msg()+' '+URL_);}
-setWa();var sel=d.getElementById('lang');if(sel)sel.addEventListener('change',function(){setTimeout(setWa,0);});
-function flashLbl(btn){var sp=btn.querySelector('span');if(!sp)return;var old=sp.textContent;sp.textContent=t('linkCopied','Link copied');btn.classList.add('ok');setTimeout(function(){sp.textContent=old;btn.classList.remove('ok');},1800);}
-function copy(btn){var v=URL_;try{navigator.clipboard.writeText(v).then(function(){flashLbl(btn);},function(){prompt('',v);});}catch(e){prompt('',v);}}
-d.querySelectorAll('[data-share="copy"]').forEach(function(b){b.addEventListener('click',function(){copy(b);});});
-var nat=d.querySelector('[data-share="native"]');
-if(nat){if(!navigator.share){nat.hidden=true;}else{nat.addEventListener('click',function(){navigator.share({title:'Flyikes',text:msg(),url:URL_}).catch(function(){});});}}
+function msg(){return t('shMsg',"India's own social media is coming: Flyikes. Join the waitlist:");}
+var E=encodeURIComponent;
+function links(){var m=E(msg()),u=E(URL_);return {wa:'https://wa.me/?text='+m+'%20'+u,sc:'https://www.snapchat.com/share?link='+u,tg:'https://t.me/share/url?url='+u+'&text='+m,fb:'https://www.facebook.com/sharer/sharer.php?u='+u,x:'https://x.com/intent/post?text='+m+'&url='+u};}
+function setLinks(){var L=links();for(var k in L){var a=d.querySelector('a[data-share="'+k+'"]');if(a)a.href=L[k];}}
+setLinks();var sel=d.getElementById('lang');if(sel)sel.addEventListener('change',function(){setTimeout(setLinks,0);});
+var toast=d.querySelector('.sh-toast'),tt;
+function say(txt){if(!toast)return;toast.textContent=txt;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on');},2600);}
+function copyLink(then){var v=URL_;function ok(){then();}function bad(){prompt('',v);}try{navigator.clipboard.writeText(v).then(ok,bad);}catch(e){bad();}}
+function native(fb){if(navigator.share){navigator.share({title:'Flyikes',text:msg(),url:URL_}).catch(function(){});}else fb();}
+var mob=matchMedia('(pointer:coarse)').matches;
+d.querySelectorAll('[data-share]').forEach(function(b){var k=b.getAttribute('data-share');
+ if(k==='ln')b.addEventListener('click',function(){copyLink(function(){say(t('linkCopied','Link copied'));b.classList.add('ok');setTimeout(function(){b.classList.remove('ok');},1800);});});
+ else if(k==='ig')b.addEventListener('click',function(){if(mob&&navigator.share)native(function(){});else copyLink(function(){say(t('igCopied','Link copied. Paste it in Instagram.'));});});
+ else if(k==='more'){if(!navigator.share)b.hidden=true;else b.addEventListener('click',function(){native(function(){});});}
+});
 /* email app may not open on every phone: offer the address to copy */
 var nm=d.querySelector('.nomail');
 d.querySelectorAll('a[href^="mailto:"]').forEach(function(a){a.addEventListener('click',function(){if(nm)setTimeout(function(){nm.classList.add('show');},1200);});});

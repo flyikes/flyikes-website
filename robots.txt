@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://flyikes.in/sitemap.xml
+Sitemap: https://flyikes.github.io/flyikes-website/sitemap.xml

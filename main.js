@@ -130,7 +130,7 @@ if(!matchMedia('(pointer:coarse)').matches){btn.addEventListener('click',functio
 var d=document,T=window.FLY_T;
 function cur(){var s=d.getElementById('lang');return (s&&s.value)||'en';}
 function t(k,f){var l=cur();return (T&&T[l]&&T[l][k])||f;}
-var URL_='https://flyikes.in/';
+var URL_='https://flyikes.github.io/flyikes-website/';
 function msg(){return t('shMsg',"India's own social media is coming: Flyikes. Join the waitlist:");}
 var E=encodeURIComponent;
 function links(){var m=E(msg()),u=E(URL_);return {wa:'https://wa.me/?text='+m+'%20'+u,sc:'https://www.snapchat.com/share?link='+u,tg:'https://t.me/share/url?url='+u+'&text='+m,fb:'https://www.facebook.com/sharer/sharer.php?u='+u,x:'https://x.com/intent/post?text='+m+'&url='+u};}

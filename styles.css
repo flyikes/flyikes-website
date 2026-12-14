@@ -485,6 +485,8 @@ body::after{display:none}
 .badge i::after{animation-duration:3s}
 /* v13: an h2 outside the scroll reveal (founder card, 404) shows its words at once */
 .h2:not(.rv) .hw{transform:none;opacity:1;clip-path:none}
+/* v13: keep the language label for screen readers only (it showed at the top left on laptops) */
+.lang .skip{left:auto;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 /* v12 parts, dark theme */
 .mail .cp{margin-left:6px;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:rgba(167,139,250,.14);color:#C4B5FD;font:600 13px/1 Sora,system-ui,sans-serif;cursor:pointer;vertical-align:middle}
 .mail .cp:hover{background:rgba(167,139,250,.22)}

@@ -605,3 +605,24 @@ body{background:#fff}
 .hx .tl.g4{background:linear-gradient(160deg,#FFB3D9,#FF4FA6)}
 .hx .tl.g5{background:linear-gradient(160deg,#F1FBF5,#DDF7E8)}
 .badge{color:#0B5A2E}
+/* polish v2: calmer spacing, compact cards on phones */
+@media(max-width:899px){section.blk{min-height:0}.blk{padding:88px 0}}
+@media(max-width:700px){.blk{padding:72px 0}.h2{font-size:clamp(30px,8.4vw,40px)}.say{font-size:clamp(25px,7vw,32px)}.sub{font-size:16px}}
+.kick{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(0,200,83,.09);font-size:12px;letter-spacing:.09em}
+.fc,.pc{box-shadow:0 1px 2px rgba(16,24,20,.05),0 12px 32px -18px rgba(16,24,20,.18);border:1px solid rgba(16,24,20,.06)}
+.fi{box-shadow:0 10px 22px -12px rgba(0,160,70,.7)}
+@media(max-width:719px){
+ .fgrid,.prin{gap:12px;margin-top:40px}
+ .fc,.fc.b1{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;align-items:start;min-height:0;padding:20px 20px 22px;border-radius:22px}
+ .fc .fi{grid-row:span 2;width:48px;height:48px;border-radius:15px;margin:0}
+ .fc .fi svg{width:23px;height:23px}
+ .fc h3,.fc.b1 h3{font-size:20px;line-height:1.3;margin:2px 0 0}
+ .fc p{font-size:15px;line-height:1.55;margin-top:4px}
+ .fc::after,.fc .art{display:none}
+ .pc{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;padding:20px 20px 22px;border-radius:22px}
+ .pc .ic{grid-row:span 2;width:48px;height:48px;border-radius:15px;margin:0}
+ .pc h3{font-size:19px;margin:2px 0 4px}
+ .pc p{font-size:15px;line-height:1.55}
+ .pc .num{display:none}
+ .tease{font-size:15px}
+}

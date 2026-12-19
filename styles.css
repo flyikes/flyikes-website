@@ -666,19 +666,19 @@ body{background:var(--bg)}
 .fi{background:linear-gradient(145deg,#12985A,#0A6537);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 24px -14px rgba(10,101,55,.6)}
 .fc,.pc{background:#fff;border:0;box-shadow:var(--shadow)}
 .fc::after{opacity:.5}
-.veil{background:radial-gradient(58% 52% at 50% 50%,rgba(250,249,246,.95),rgba(250,249,246,.82) 55%,rgba(250,249,246,.55)),linear-gradient(180deg,rgba(250,249,246,.95),rgba(250,249,246,0) 22%,rgba(250,249,246,0) 72%,#FAF9F6)}
-.tl{box-shadow:0 1px 2px rgba(15,22,19,.05),0 16px 30px -20px rgba(15,40,28,.35),inset 0 0 0 1px rgba(15,22,19,.04)}
-.tl.g0{background:linear-gradient(160deg,#1E9E5A,#0B6B3A)}
-.tl.g1{background:linear-gradient(160deg,#F7DDE7,#EAB3C7)}
-.tl.g1 .ico{color:rgba(163,23,75,.7)}
-.tl.g2{background:linear-gradient(160deg,#E2EEE6,#C3DCCB)}
-.tl.g2 .ico{color:rgba(11,107,58,.75)}
-.tl.g3{background:linear-gradient(160deg,#F8F3EA,#EADFCB)}
-.tl.g3 .ico{color:rgba(138,109,59,.75)}
-.tl.g4{background:linear-gradient(160deg,#1B3F30,#0C1F17)}
-.tl.g4 .ico{color:rgba(242,239,230,.9)}
-.tl.g5{background:linear-gradient(160deg,#FFFFFF,#F1EEE7)}
-.tl.g5 .ico{color:rgba(11,122,67,.7)}
+.hx .veil{background:radial-gradient(58% 52% at 50% 50%,rgba(250,249,246,.95),rgba(250,249,246,.82) 55%,rgba(250,249,246,.55)),linear-gradient(180deg,rgba(250,249,246,.95),rgba(250,249,246,0) 22%,rgba(250,249,246,0) 72%,#FAF9F6)}
+.hx .tl{box-shadow:0 1px 2px rgba(15,22,19,.05),0 16px 30px -20px rgba(15,40,28,.35),inset 0 0 0 1px rgba(15,22,19,.04)}
+.hx .tl.g0{background:linear-gradient(160deg,#1E9E5A,#0B6B3A)}
+.hx .tl.g1{background:linear-gradient(160deg,#F7DDE7,#EAB3C7)}
+.hx .tl.g1 .ico{color:rgba(163,23,75,.7)}
+.hx .tl.g2{background:linear-gradient(160deg,#E2EEE6,#C3DCCB)}
+.hx .tl.g2 .ico{color:rgba(11,107,58,.75)}
+.hx .tl.g3{background:linear-gradient(160deg,#F8F3EA,#EADFCB)}
+.hx .tl.g3 .ico{color:rgba(138,109,59,.75)}
+.hx .tl.g4{background:linear-gradient(160deg,#1B3F30,#0C1F17)}
+.hx .tl.g4 .ico{color:rgba(242,239,230,.9)}
+.hx .tl.g5{background:linear-gradient(160deg,#FFFFFF,#F1EEE7)}
+.hx .tl.g5 .ico{color:rgba(11,122,67,.7)}
 .share,.upi{background:#fff}
 .share .btn.ok{box-shadow:inset 0 0 0 1.5px #0B7A43;color:#0B7A43}
 .sh-toast{color:#0B7A43}
@@ -701,3 +701,5 @@ body{background:var(--bg)}
 .paybtn{background:linear-gradient(180deg,#0D8146,#096836);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 16px 30px -16px rgba(9,104,54,.6)}
 .paybtn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 20px 36px -16px rgba(9,104,54,.7)}
 .fc::after{background:radial-gradient(circle,rgba(18,152,90,.14),transparent 70%)}
+.pc .ic{background:linear-gradient(145deg,#12985A,#0A6537);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 24px -14px rgba(10,101,55,.6)}
+.fc .art{color:rgba(11,122,67,.08)}

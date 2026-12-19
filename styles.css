@@ -725,3 +725,17 @@ body{background:var(--bg)}
 .tease{background:#fff;box-shadow:var(--shadow)}
 .tease .lock{background:linear-gradient(145deg,#12985A,#0A6537)}
 .fc.b1 .bub{margin-bottom:auto;padding-bottom:20px}
+/* round 3: a day with Khushi */
+.day .head{display:flex;flex-direction:column;align-items:center;text-align:center}
+.tline{list-style:none;margin:48px auto 0;padding:0;display:grid;gap:18px;max-width:1040px;position:relative}
+.tline li{position:relative;padding:26px 24px 24px;border-radius:24px;background:#fff;box-shadow:var(--shadow)}
+.tline .tt{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.04em;color:#0A6B3B;background:#E4EFE7;padding:4px 10px;border-radius:999px}
+.tline .ti{position:absolute;top:22px;right:22px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#F3F1EB;color:#0A6537}
+.tline .ti .ico{width:20px;height:20px}
+.tline h3{font-size:20px;letter-spacing:-.02em;margin:16px 0 6px}
+.tline p{color:var(--ink2);font-size:15.5px;line-height:1.55}
+.tline li:nth-child(3) .ti{background:#F7E3EB;color:#A3174B}
+@media (min-width:900px){
+ .tline{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+ .tline::before{content:"";position:absolute;left:12%;right:12%;top:-22px;height:2px;background:linear-gradient(90deg,transparent,rgba(11,122,67,.35),rgba(194,24,91,.3),transparent)}
+}

@@ -850,3 +850,21 @@ body{background:var(--bg);color:var(--ink);font-family:Jakarta,system-ui,-apple-
 .qa summary{font-weight:700;letter-spacing:-.01em}
 .qa[open] summary::after{border-color:#00873A}
 .giant{background:linear-gradient(180deg,rgba(1,206,80,.12),rgba(91,108,255,.06) 55%,rgba(255,31,122,0) 90%);-webkit-background-clip:text;background-clip:text}
+
+/* round 9 (Dec 20): phone fixes and hero motion */
+/* left-aligned body text fills its card instead of balancing into a narrow column */
+.fcard .sub,.sup .sub,.inv .sub{text-wrap:pretty}
+/* talk card matches the other three on phones */
+@media (max-width:899px){.fc.b1{display:grid}}
+/* each section carries its own colour, so headings never sit on the dark band while the page fades */
+.inv{background:#0A0E0C}
+.faq{background:#fff}
+/* share icons: centre the shorter last row */
+.share .sh-row{display:flex;flex-wrap:wrap;justify-content:center}
+.share .sh-row>*{flex:0 0 calc(25% - 8px)}
+/* hero: the gradient words drift slowly, and the live dot breathes */
+.hx .grad .w{background-size:220% 100%;animation:up 1.4s var(--ease) forwards,gshift 7s ease-in-out infinite alternate;animation-delay:calc(var(--d0) + var(--i)*.16s),0s}
+@keyframes gshift{from{background-position:0% 50%}to{background-position:100% 50%}}
+.badge i::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:#FF1F7A;opacity:.35;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.45}100%{transform:scale(1.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hx .grad .w{animation:none;opacity:1;transform:none}.badge i::after{animation:none}}

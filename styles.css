@@ -703,3 +703,7 @@ body{background:var(--bg)}
 .fc::after{background:radial-gradient(circle,rgba(18,152,90,.14),transparent 70%)}
 .pc .ic{background:linear-gradient(145deg,#12985A,#0A6537);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 24px -14px rgba(10,101,55,.6)}
 .fc .art{color:rgba(11,122,67,.08)}
+.hx .tl.g0{background:linear-gradient(160deg,#BFE5CE,#7CC79F)}
+.hx .tl.g0 .ico{color:rgba(255,255,255,.95)}
+.hx .tl.g4{background:linear-gradient(160deg,#F3CFDC,#E2A2BB)}
+.hx .tl.g4 .ico{color:rgba(255,255,255,.95)}

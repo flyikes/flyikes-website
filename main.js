@@ -25,7 +25,7 @@ if(intro){
 /* language */
 var T=window.FLY_T,cur='en';
 /* the translations load only when someone picks another language, so the page opens faster */
-function loadT(cb){if(window.FLY_T){T=window.FLY_T;cb();return;}var s=d.createElement('script');s.src='lang.js?v=202612191700';s.onload=function(){T=window.FLY_T;cb();};d.head.appendChild(s);}
+function loadT(cb){if(window.FLY_T){T=window.FLY_T;cb();return;}var s=d.createElement('script');s.src='lang.js?v=202612191705';s.onload=function(){T=window.FLY_T;cb();};d.head.appendChild(s);}
 function words(el,txt,start){el.innerHTML=txt.split(/\s+/).map(function(w,i){return '<span class="w" style="--i:'+(start+i)+'">'+w+'</span>';}).join(' ');}
 function setLang(l){
   if(l!=='en'&&!window.FLY_T){loadT(function(){setLang(l);});return;}

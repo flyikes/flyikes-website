@@ -740,3 +740,13 @@ body{background:var(--bg)}
  .tline::before{content:"";position:absolute;left:12%;right:12%;top:-22px;height:2px;background:linear-gradient(90deg,transparent,rgba(11,122,67,.35),rgba(194,24,91,.3),transparent)}
 }
 .day-cta{display:flex;justify-content:center;margin-top:36px}
+
+/* round 6 (Dec 19): small phones and keyboard users */
+h1,h2,h3,.lead,.sub{overflow-wrap:break-word}
+@media (max-width:400px){
+.wrap{padding:0 18px}
+.hx-word{font-size:clamp(50px,16.5vw,68px)}
+.inv-card{padding:24px 20px;gap:28px}
+.tline li{padding:18px}
+.btn{padding-left:18px;padding-right:18px}
+}

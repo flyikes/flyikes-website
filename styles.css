@@ -707,3 +707,18 @@ body{background:var(--bg)}
 .hx .tl.g0 .ico{color:rgba(255,255,255,.95)}
 .hx .tl.g4{background:linear-gradient(160deg,#F3CFDC,#E2A2BB)}
 .hx .tl.g4 .ico{color:rgba(255,255,255,.95)}
+.top,.top.solid{background:rgba(250,249,246,.92)}
+/* talk card: small chat illustration fills the empty top on laptops */
+.fc.b1{display:flex;flex-direction:column}
+.fc.b1 .bub{display:none}
+@media (min-width:900px){
+.fc.b1 .bub{display:flex;flex-direction:column;gap:10px;margin:4px 0 auto;padding-bottom:28px}
+.bb{max-width:78%;padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.35;font-weight:500}
+.bb.in{align-self:flex-start;background:#F1EEE7;color:#2B332F;border-bottom-left-radius:6px}
+.bb.out{align-self:flex-end;background:linear-gradient(180deg,#0D8146,#096836);color:#fff;border-bottom-right-radius:6px}
+.bb.sm{display:inline-flex;gap:4px;padding:12px 14px}
+.bb.sm i{width:6px;height:6px;border-radius:50%;background:#9AA39E;animation:dot 1.4s infinite ease-in-out}
+.bb.sm i:nth-child(2){animation-delay:.2s}.bb.sm i:nth-child(3){animation-delay:.4s}
+}
+@keyframes dot{0%,80%,100%{opacity:.35;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.bb.sm i{animation:none}}

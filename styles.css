@@ -817,3 +817,7 @@ body{background:var(--bg);color:var(--ink);font-family:Jakarta,system-ui,-apple-
 .grad .w,.grad .hw,.hl .sw{background-image:var(--gradT);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.08em}
 .hx .veil{background:radial-gradient(44% 56% at 50% 52%,#fff 0%,#fff 62%,rgba(255,255,255,.7) 82%,rgba(255,255,255,0) 100%),linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0) 16%,rgba(255,255,255,0) 80%,#fff)}
 @media (max-width:719px){.hx .veil{background:radial-gradient(70% 50% at 50% 50%,#fff 0%,#fff 58%,rgba(255,255,255,.75) 82%,rgba(255,255,255,.2) 100%),linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0) 16%,rgba(255,255,255,0) 80%,#fff)}}
+.hx-word{margin-bottom:.2em}
+.h2{letter-spacing:-.028em;word-spacing:.04em;line-height:1.06}
+.hx h1{letter-spacing:-.025em;word-spacing:.04em}
+.say{letter-spacing:-.022em}

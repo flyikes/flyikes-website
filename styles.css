@@ -821,3 +821,5 @@ body{background:var(--bg);color:var(--ink);font-family:Jakarta,system-ui,-apple-
 .h2{letter-spacing:-.028em;word-spacing:.04em;line-height:1.06}
 .hx h1{letter-spacing:-.025em;word-spacing:.04em}
 .say{letter-spacing:-.022em}
+.inv .kick{background-color:transparent;padding:0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.top,.top.solid{background:rgba(255,255,255,.97)}

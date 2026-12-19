@@ -849,3 +849,4 @@ body{background:var(--bg);color:var(--ink);font-family:Jakarta,system-ui,-apple-
 .qa,.qa:last-child{border:0;background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:0 24px;margin-bottom:12px}
 .qa summary{font-weight:700;letter-spacing:-.01em}
 .qa[open] summary::after{border-color:#00873A}
+.giant{background:linear-gradient(180deg,rgba(1,206,80,.12),rgba(91,108,255,.06) 55%,rgba(255,31,122,0) 90%);-webkit-background-clip:text;background-clip:text}

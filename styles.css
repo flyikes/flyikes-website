@@ -739,3 +739,4 @@ body{background:var(--bg)}
  .tline{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
  .tline::before{content:"";position:absolute;left:12%;right:12%;top:-22px;height:2px;background:linear-gradient(90deg,transparent,rgba(11,122,67,.35),rgba(194,24,91,.3),transparent)}
 }
+.day-cta{display:flex;justify-content:center;margin-top:36px}

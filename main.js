@@ -24,15 +24,20 @@ if(intro){
 
 /* language */
 var T=window.FLY_T,cur='en';
+/* the translations load only when someone picks another language, so the page opens faster */
+function loadT(cb){if(window.FLY_T){T=window.FLY_T;cb();return;}var s=d.createElement('script');s.src='lang.js?v=202612191615';s.onload=function(){T=window.FLY_T;cb();};d.head.appendChild(s);}
 function words(el,txt,start){el.innerHTML=txt.split(/\s+/).map(function(w,i){return '<span class="w" style="--i:'+(start+i)+'">'+w+'</span>';}).join(' ');}
 function setLang(l){
-  if(!T||!T[l])l='en';cur=l;var t=T[l];h.lang=l;
+  if(l!=='en'&&!window.FLY_T){loadT(function(){setLang(l);});return;}
+  T=window.FLY_T;if(T&&!T[l])l='en';cur=l;h.lang=l;
+  if(T){var t=T[l];
   d.querySelectorAll('[data-t]').forEach(function(el){
     var k=el.getAttribute('data-t'),v=t[k];if(v==null)return;
     if(el.hasAttribute('data-w')){words(el,v,k==='h1b'?String(t.h1a).split(/\s+/).length:0);}else{el.innerHTML=v;}
-  });
+  });}
   var s=d.getElementById('lang');if(s)s.value=l;
   try{localStorage.setItem('fly_lang',l);}catch(e){}
+  try{d.dispatchEvent(new Event('flylang'));}catch(e){}
 }
 var saved=null;try{saved=localStorage.getItem('fly_lang');}catch(e){}
 if(saved&&saved!==cur)setLang(saved);
@@ -127,15 +132,15 @@ if(!matchMedia('(pointer:coarse)').matches){btn.addEventListener('click',functio
 
 /* v12: share with friends, email fallback, language suggestion */
 (function(){
-var d=document,T=window.FLY_T;
+var d=document;
 function cur(){var s=d.getElementById('lang');return (s&&s.value)||'en';}
-function t(k,f){var l=cur();return (T&&T[l]&&T[l][k])||f;}
+function t(k,f){var l=cur(),T=window.FLY_T;return (T&&T[l]&&T[l][k])||f;}
 var URL_='https://flyikes.in/';
 function msg(){return t('shMsg',"India's own social media is coming: Flyikes. Join the waitlist:");}
 var E=encodeURIComponent;
 function links(){var m=E(msg()),u=E(URL_);return {wa:'https://wa.me/?text='+m+'%20'+u,sc:'https://www.snapchat.com/share?link='+u,tg:'https://t.me/share/url?url='+u+'&text='+m,fb:'https://www.facebook.com/sharer/sharer.php?u='+u,x:'https://x.com/intent/post?text='+m+'&url='+u};}
 function setLinks(){var L=links();for(var k in L){var a=d.querySelector('a[data-share="'+k+'"]');if(a)a.href=L[k];}}
-setLinks();var sel=d.getElementById('lang');if(sel)sel.addEventListener('change',function(){setTimeout(setLinks,0);});
+setLinks();var sel=d.getElementById('lang');d.addEventListener('flylang',setLinks);
 var toast=d.querySelector('.sh-toast'),tt;
 function say(txt){if(!toast)return;toast.textContent=txt;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on');},2600);}
 function copyLink(then){var v=URL_;function ok(){then();}function bad(){prompt('',v);}try{navigator.clipboard.writeText(v).then(ok,bad);}catch(e){bad();}}
@@ -157,7 +162,7 @@ var langs=(navigator.languages&&navigator.languages.length?navigator.languages:[
 for(var i=0;i<langs.length&&!pick;i++){var b=String(langs[i]).toLowerCase().split('-')[0];if(Q[b])pick=Q[b];}
 if(!pick)return;
 var box=d.createElement('div');box.className='lsug';box.setAttribute('role','region');box.setAttribute('aria-label','Language');box.lang=pick[0];
-box.innerHTML='<span>'+pick[1]+'</span><button type="button" class="y">✓</button><button type="button" class="n" aria-label="Close">✕</button>';
+box.innerHTML='<span>'+pick[1]+'</span><button type="button" class="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><button type="button" class="n" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
 function done(){try{localStorage.setItem('fly_sug','1');}catch(e){}box.classList.remove('on');setTimeout(function(){box.remove();},500);}
 box.querySelector('.y').setAttribute('aria-label',pick[1]);
 box.querySelector('.y').addEventListener('click',function(){sel.value=pick[0];sel.dispatchEvent(new Event('change'));done();});

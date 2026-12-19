@@ -626,3 +626,27 @@ body{background:#fff}
  .pc .num{display:none}
  .tease{font-size:15px}
 }
+
+/* round 1 (Dec 19): fixes from the audit */
+.why-grid.one .sub{max-width:34em;margin:26px auto 0;text-align:center}
+.say,.say .sw{color:#7E8C84}
+.say .sw.on{color:var(--ink)}
+.say .hl .sw,.say .hl .sw.on{color:var(--accent2)}
+.btn.pri{background:linear-gradient(135deg,#00873A,#006A2E);color:#fff}
+.fcols h2.fh{margin:0 0 6px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);line-height:1.4}
+.fc,.pc{min-height:0}
+.lsug button svg{width:16px;height:16px}
+/* investors */
+.inv-card{display:grid;gap:40px;padding:clamp(28px,5vw,56px);border-radius:32px;background:radial-gradient(70% 90% at 0% 0%,rgba(0,135,58,.10),transparent 60%),radial-gradient(60% 80% at 100% 100%,rgba(224,0,122,.07),transparent 60%),#fff;box-shadow:var(--shadow)}
+@media (min-width:900px){.inv-card{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:56px}}
+.inv-l .sub{margin-left:0;text-align:left}
+.inv-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.inv-cta .btn{display:inline-flex;align-items:center;gap:10px}
+.inv-pts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.inv-pts li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:start;padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.75);box-shadow:0 0 0 1px var(--line)}
+.inv-pts .ii{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#E8F8EE,#D3F2DF);color:#00733A}
+.inv-pts .ii .ico{width:22px;height:22px}
+.inv-pts h3{font-size:18px;letter-spacing:-.02em;margin:2px 0 4px}
+.inv-pts p{color:var(--ink2);font-size:15px;line-height:1.55}
+@media (max-width:719px){.inv-card{border-radius:24px}.inv-cta .btn{flex:1 1 100%;justify-content:center}}
+.lsug button{display:grid;place-items:center}

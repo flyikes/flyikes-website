@@ -650,3 +650,54 @@ body{background:#fff}
 .inv-pts p{color:var(--ink2);font-size:15px;line-height:1.55}
 @media (max-width:719px){.inv-card{border-radius:24px}.inv-cta .btn{flex:1 1 100%;justify-content:center}}
 .lsug button{display:grid;place-items:center}
+
+/* round 2 (Dec 19): premium palette. Ivory base, deep emerald brand, rose only as a small accent, one dark forest band */
+:root{--bg:#FAF9F6;--bg2:#F3F1EB;--card:#FFFFFF;--ink:#0F1613;--ink2:#4B5550;--ink3:#646D68;--accent:#0B7A43;--accent2:#C2185B;--line:rgba(15,22,19,.08);--line2:rgba(15,22,19,.14);
+  --shadow:0 0 0 1px rgba(15,22,19,.06),0 1px 2px rgba(15,22,19,.04),0 22px 44px -28px rgba(15,40,28,.28)}
+body{background:var(--bg)}
+.top,.top.solid,.doc-page .top{background:rgba(250,249,246,.82);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);box-shadow:0 1px 0 var(--line)}
+.btn.pri{background:linear-gradient(180deg,#0D8146,#096836);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 2px rgba(6,60,32,.25),0 14px 28px -14px rgba(9,104,54,.55)}
+.btn.pri:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px rgba(6,60,32,.25),0 18px 34px -14px rgba(9,104,54,.65)}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2),0 1px 2px rgba(15,22,19,.04)}
+.btn.alt:hover{box-shadow:inset 0 0 0 1px rgba(11,122,67,.45),0 1px 2px rgba(15,22,19,.04)}
+.kick{background:#E4EFE7;color:#0A6B3B}
+.badge{background:#E7F0EA;color:#0A5A30}
+.hl,.say .hl,.say .hl .sw,.say .hl .sw.on{color:#C2185B}
+.fi{background:linear-gradient(145deg,#12985A,#0A6537);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 24px -14px rgba(10,101,55,.6)}
+.fc,.pc{background:#fff;border:0;box-shadow:var(--shadow)}
+.fc::after{opacity:.5}
+.veil{background:radial-gradient(58% 52% at 50% 50%,rgba(250,249,246,.95),rgba(250,249,246,.82) 55%,rgba(250,249,246,.55)),linear-gradient(180deg,rgba(250,249,246,.95),rgba(250,249,246,0) 22%,rgba(250,249,246,0) 72%,#FAF9F6)}
+.tl{box-shadow:0 1px 2px rgba(15,22,19,.05),0 16px 30px -20px rgba(15,40,28,.35),inset 0 0 0 1px rgba(15,22,19,.04)}
+.tl.g0{background:linear-gradient(160deg,#1E9E5A,#0B6B3A)}
+.tl.g1{background:linear-gradient(160deg,#F7DDE7,#EAB3C7)}
+.tl.g1 .ico{color:rgba(163,23,75,.7)}
+.tl.g2{background:linear-gradient(160deg,#E2EEE6,#C3DCCB)}
+.tl.g2 .ico{color:rgba(11,107,58,.75)}
+.tl.g3{background:linear-gradient(160deg,#F8F3EA,#EADFCB)}
+.tl.g3 .ico{color:rgba(138,109,59,.75)}
+.tl.g4{background:linear-gradient(160deg,#1B3F30,#0C1F17)}
+.tl.g4 .ico{color:rgba(242,239,230,.9)}
+.tl.g5{background:linear-gradient(160deg,#FFFFFF,#F1EEE7)}
+.tl.g5 .ico{color:rgba(11,122,67,.7)}
+.share,.upi{background:#fff}
+.share .btn.ok{box-shadow:inset 0 0 0 1.5px #0B7A43;color:#0B7A43}
+.sh-toast{color:#0B7A43}
+.giant{background:linear-gradient(180deg,rgba(15,22,19,.08),rgba(15,22,19,0) 85%);-webkit-background-clip:text;background-clip:text}
+::selection{background:#CFE6D7;color:#0F1613}
+/* dark forest band for investors */
+.inv{color:#F2EFE6}
+.inv .inv-card{background:radial-gradient(70% 90% at 0% 0%,rgba(18,176,94,.18),transparent 60%),radial-gradient(60% 80% at 100% 100%,rgba(194,24,91,.14),transparent 60%),#0E241B;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 30px 60px -30px rgba(0,0,0,.5)}
+.inv .h2{color:#F7F5EE}
+.inv .sub{color:#B9C2BC}
+.inv .kick{background:rgba(143,217,174,.12);color:#8FD9AE}
+.inv-pts li{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.inv-pts h3{color:#F7F5EE}
+.inv-pts p{color:#B9C2BC}
+.inv-pts .ii{background:rgba(143,217,174,.12);color:#8FD9AE}
+.inv .btn.pri{background:linear-gradient(180deg,#F7F5EE,#E7E3D8);color:#0C1F17;box-shadow:inset 0 1px 0 #fff,0 16px 30px -16px rgba(0,0,0,.6)}
+.inv .btn.alt{background:transparent;color:#F2EFE6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.inv .btn.alt:hover{box-shadow:inset 0 0 0 1px rgba(143,217,174,.6)}
+.inv :focus-visible{outline-color:#8FD9AE}
+.paybtn{background:linear-gradient(180deg,#0D8146,#096836);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 16px 30px -16px rgba(9,104,54,.6)}
+.paybtn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 20px 36px -16px rgba(9,104,54,.7)}
+.fc::after{background:radial-gradient(circle,rgba(18,152,90,.14),transparent 70%)}

@@ -603,3 +603,12 @@ body{background:#0D0C0F linear-gradient(180deg,#0B0B0D 0%,#140F15 8%,#21101D 20%
 }
 @media (max-width:380px){.ax-g{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.js .ax-p.on .ax-c{animation:none}.ax-c,.ax-tab{transition:none}}
+/* r14b: minimal 8 cards */
+.ax-m{max-width:1120px;margin:0 auto;grid-template-columns:repeat(4,1fr)}
+.ax-m .ax-c b{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ax-m .ax-soon{font-size:10px;padding:5px 8px}
+.js .ax-m.in .ax-c{animation:axIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*60ms)}
+.js .ax-m:not(.in) .ax-c{opacity:0}
+@media (max-width:980px){.ax-m{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:380px){.ax-m{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.js .ax-m .ax-c,.js .ax-m:not(.in) .ax-c{animation:none;opacity:1}}

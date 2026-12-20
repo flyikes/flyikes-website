@@ -480,3 +480,4 @@ body{font-size:16px}
 .doc{padding:32px 22px}.docp main{padding-top:100px}
 }
 .bt span:nth-of-type(even){color:#fff;-webkit-text-stroke:0}
+.bt span:nth-of-type(even){color:#03160B;font-style:italic}

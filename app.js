@@ -2,7 +2,7 @@
 "use strict";
 var d=document,h=d.documentElement;h.classList.add('js');
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var V='202612201845';
+var V='202612201905';
 
 /* header turns solid after the top */
 var top=d.querySelector('.top'),tk=false;
@@ -85,4 +85,12 @@ box.querySelector('.y').setAttribute('aria-label',p[1]);
 box.querySelector('.y').addEventListener('click',function(){sel.value=p[0];sel.dispatchEvent(new Event('change'));done();});
 box.querySelector('.n').addEventListener('click',done);
 d.body.appendChild(box);setTimeout(function(){box.classList.add('on');},2500);
+})();
+/* r11b: hero tiles drift with the pointer, cards light up under it */
+(function(){
+var d=document;if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover:hover)').matches)return;
+var st=d.querySelector('.stage'),g=st&&st.querySelector('.glass'),fl=st?[].slice.call(st.querySelectorAll('.fl')):[],raf=0,px=0,py=0;
+function apply(){raf=0;fl.forEach(function(e,i){var k=(i%3+1)*7;e.style.translate=(px*k)+'px '+(py*k)+'px';});if(g)g.style.transform='rotateY('+(px*8)+'deg) rotateX('+(-py*8)+'deg)';}
+if(st)addEventListener('pointermove',function(e){px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;if(!raf)raf=requestAnimationFrame(apply);},{passive:true});
+d.querySelectorAll('.row').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});});
 })();

@@ -481,3 +481,73 @@ body{font-size:16px}
 }
 .bt span:nth-of-type(even){color:#fff;-webkit-text-stroke:0}
 .bt span:nth-of-type(even){color:#03160B;font-style:italic}
+/* r13: new logo, sunset palette (#FF007A #FF3B35 #FF6410 #FF8A00, near-black #171719, white) */
+:root{--green:#FF6410;--grad:linear-gradient(120deg,#FF007A 0%,#FF3B35 38%,#FF6410 70%,#FF8A00 100%);--ink:#171719}
+body{background:#0D0C0F linear-gradient(180deg,#0B0B0D 0%,#140F15 8%,#21101D 20%,#150F15 36%,#24101B 52%,#160F14 68%,#22101A 84%,#0B0B0D 100%)}
+.sky{opacity:.6}
+.brand .wm{height:28px;width:auto;display:block}
+.brand img:first-child{border-radius:10px}
+.foot .fbar .brand .wm{height:22px}
+.kick{color:#FFB48A}
+.kick::before{background:#FF3B35;box-shadow:0 0 0 4px rgba(255,59,53,.25)}
+.btn.gr{background:var(--grad);color:#fff;font-weight:750}
+.btn.gr:hover{box-shadow:0 14px 34px -10px rgba(255,0,122,.65)}
+.btn.lg.gr{font-size:19px}
+.orb.o1{background:radial-gradient(circle,rgba(255,0,122,.42),rgba(255,0,122,0) 68%)}
+.orb.o2{background:radial-gradient(circle,rgba(255,100,16,.42),rgba(255,100,16,0) 68%)}
+.glass .mk{box-shadow:0 30px 60px -18px rgba(255,0,122,.6);border-radius:24%}
+.horizon::before{background:radial-gradient(60% 40% at 50% 0%,rgba(255,59,53,.45),rgba(255,59,53,0) 70%);box-shadow:inset 0 2px 0 rgba(255,150,110,.45)}
+.ring1::after{background:#FF8A00;box-shadow:0 0 16px #FF8A00}.ring2::after{background:#FF007A;box-shadow:0 0 14px #FF007A}
+.tg{background:linear-gradient(145deg,#FFA040,#FF3B35)}.tp{background:linear-gradient(145deg,#FF5AA8,#FF007A)}
+.tv{background:linear-gradient(145deg,#FF8A00,#FF3B35)}.ta{background:linear-gradient(145deg,#FF3B80,#B3005A)}
+.vp{background:radial-gradient(120% 80% at 80% 110%,#FF4FA3 0%,rgba(255,79,163,0) 60%),linear-gradient(165deg,#2A0718,#A00056 60%,#FF007A)}
+.vg{background:radial-gradient(120% 80% at 20% 110%,#FF7A50 0%,rgba(255,122,80,0) 60%),linear-gradient(165deg,#2A0A0A,#B0201C 60%,#FF3B35)}
+.vv{background:radial-gradient(120% 80% at 80% 110%,#FFA05A 0%,rgba(255,160,90,0) 60%),linear-gradient(165deg,#2A1006,#C2420A 60%,#FF6410)}
+.va{background:radial-gradient(120% 80% at 20% 110%,#FFC04A 0%,rgba(255,192,74,0) 60%),linear-gradient(165deg,#2A1404,#C26200 60%,#FF8A00)}
+.vi{background:radial-gradient(120% 80% at 80% 110%,#FF8A00 0%,rgba(255,138,0,0) 60%),linear-gradient(165deg,#2A0718,#B0104F 55%,#FF3B35)}
+.row:has(.vp){box-shadow:0 40px 90px -50px rgba(255,0,122,.75)}
+.row:has(.vg){box-shadow:0 40px 90px -50px rgba(255,59,53,.7)}
+.row:has(.vv){box-shadow:0 40px 90px -50px rgba(255,100,16,.7)}
+.row:has(.va){box-shadow:0 40px 90px -50px rgba(255,138,0,.65)}
+.row:has(.vi){box-shadow:0 40px 90px -50px rgba(255,59,53,.6)}
+.txt h2{background:linear-gradient(180deg,#fff 55%,#FFD9C8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.out .bb{background:var(--grad);color:#fff}
+.vn b{background:#fff}.vn b::after{border-left-color:#FF3B35}
+.wv i{background:#fff;opacity:.9}
+.grp i{background:#FF8A00}
+.stk .av{box-shadow:0 0 0 3px #8E0049}
+.ring{background:conic-gradient(#FF8A00 0 35%,#FF007A 35% 70%,rgba(255,255,255,.3) 0)}
+.ring i{background:#7A2A06}
+.reel .pl{color:#FF6410}
+.hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .hw:last-child>span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.pc .ic{background:linear-gradient(145deg,#FF5AA8,#FF007A);box-shadow:0 16px 30px -14px rgba(255,0,122,.8)}
+.pc:nth-child(2) .ic{background:linear-gradient(145deg,#FF7A50,#FF3B35);box-shadow:0 16px 30px -14px rgba(255,59,53,.8)}
+.pc:nth-child(3) .ic{background:linear-gradient(145deg,#FFA040,#FF6410);box-shadow:0 16px 30px -14px rgba(255,100,16,.8)}
+.pc:nth-child(1){background:linear-gradient(170deg,rgba(255,0,122,.2),rgba(255,255,255,.04) 70%)}
+.pc:nth-child(2){background:linear-gradient(170deg,rgba(255,59,53,.2),rgba(255,255,255,.04) 70%)}
+.pc:nth-child(3){background:linear-gradient(170deg,rgba(255,100,16,.22),rgba(255,255,255,.04) 70%)}
+.big{background:radial-gradient(80% 90% at 50% 0%,rgba(255,0,122,.22),rgba(255,0,122,0) 60%),radial-gradient(70% 80% at 50% 110%,rgba(255,138,0,.22),rgba(255,138,0,0) 60%),linear-gradient(170deg,rgba(255,255,255,.12),rgba(255,255,255,.03))}
+.hello.rv2 span{color:#A0104E}
+.fav{background:#FFD6E6;color:#3A0A22;box-shadow:0 0 0 6px #150F14,0 0 0 10px #FF3B35,0 30px 50px -20px rgba(255,0,122,.6)}
+.wl{background:radial-gradient(70% 70% at 50% 0%,rgba(255,0,122,.28),rgba(255,0,122,0) 65%),radial-gradient(60% 60% at 50% 110%,rgba(255,138,0,.18),rgba(255,138,0,0) 65%),linear-gradient(170deg,rgba(255,255,255,.13),rgba(255,255,255,.03))}
+.wmk{box-shadow:0 24px 50px -18px rgba(255,0,122,.7)}
+.paybtn{background:var(--grad);color:#fff}
+.upi.flash{animation:fl2 1.2s var(--ease)}
+@keyframes fl2{0%,100%{box-shadow:0 0 0 0 rgba(255,59,53,0)}30%{box-shadow:0 0 0 6px rgba(255,59,53,.45)}}
+.inv{background:radial-gradient(70% 90% at 100% 0%,rgba(255,138,0,.5),rgba(255,138,0,0) 60%),linear-gradient(140deg,#3A0A26,#A00C4C 55%,#E0301C);border-color:rgba(255,255,255,.2)}
+.inv-pts .ii{color:#C40F5A}
+.qa[open]{border-color:rgba(255,59,53,.5);background:linear-gradient(170deg,rgba(255,59,53,.14),rgba(255,255,255,.04))}
+.ans a,.doc a{color:#FFB48A}
+.band{background:var(--grad);box-shadow:0 30px 60px -30px rgba(255,0,122,.6)}
+.bt span,.bt span:nth-of-type(even),.bt i{color:#171719}
+.stagearc{background:radial-gradient(60% 70% at 50% 100%,rgba(255,100,16,.32),rgba(255,0,122,.2) 55%,rgba(0,0,0,0) 75%);box-shadow:inset 0 2px 0 rgba(255,170,130,.35)}
+.crowd::before{background:radial-gradient(50% 100% at 50% 100%,rgba(255,59,53,.35),rgba(255,59,53,0) 70%)}
+.crowd img{box-shadow:0 30px 60px -20px rgba(255,0,122,.6)}
+.foot{background:#0A0A0C}
+.lsug .y{background:#FF3B35}
+.doc .box{background:rgba(255,59,53,.12);border-color:rgba(255,59,53,.35)}
+.badge i{background:#FF8A00}
+@keyframes bp{0%{box-shadow:0 0 0 0 rgba(255,138,0,.6)}100%{box-shadow:0 0 0 10px rgba(255,138,0,0)}}
+@media (max-width:600px){.brand .wm{height:24px}}
+@media (max-width:380px){.brand span{display:inline}.brand .wm{display:none}}

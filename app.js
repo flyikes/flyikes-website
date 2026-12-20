@@ -2,7 +2,7 @@
 "use strict";
 var d=document,h=d.documentElement;h.classList.add('js');
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var V='202612210045';
+var V='202612210055';
 
 /* header turns solid after the top */
 var top=d.querySelector('.top'),tk=false;
@@ -105,5 +105,5 @@ ps.forEach(function(p){p.classList.toggle('on',p.id==='p-'+t.dataset.c);});if(f)
 if(t.scrollIntoView&&window.innerWidth<=720){var r=t.parentNode;r.scrollTo({left:t.offsetLeft-r.clientWidth/2+t.offsetWidth/2,behavior:'smooth'});}}
 tabs.forEach(function(t,i){t.addEventListener('click',function(){go(t);});t.addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowRight')n=tabs[(i+1)%tabs.length];else if(k==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];else if(k==='Home')n=tabs[0];else if(k==='End')n=tabs[tabs.length-1];if(n){e.preventDefault();go(n,1);}});});
 if(matchMedia('(hover:hover)').matches)w.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.ax-c');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');},{passive:true});
-var n=w.querySelector('.ax-n');if(n&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var T=+n.dataset.n;n.textContent='0';var o=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;o.disconnect();var s=null;function st(ts){if(!s)s=ts;var k=Math.min(1,(ts-s)/1100);n.textContent=Math.round(T*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st);}requestAnimationFrame(st);},{threshold:.6});o.observe(n);}
+var n=w.querySelector('.ax-n');if(n&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var T=+n.dataset.n;var o=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;o.disconnect();var s=null;function st(ts){if(!s)s=ts;var k=Math.min(1,(ts-s)/1100);n.textContent=Math.round(T*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st);}requestAnimationFrame(st);},{threshold:.6});o.observe(n);}
 })();

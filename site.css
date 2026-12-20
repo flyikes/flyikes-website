@@ -558,7 +558,7 @@ body{background:#0D0C0F linear-gradient(180deg,#0B0B0D 0%,#140F15 8%,#21101D 20%
 .ax-hd .disp{margin:.35em 0 .3em}
 .ax-gr{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ax-n{font-family:Display,Jakarta,sans-serif;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.15em}
-.ax-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 auto 26px;max-width:980px}
+.ax-tabs{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:0 auto 26px;max-width:1180px}
 .ax-tab{display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#F4EEF2;font:600 15px/1 Jakarta,system-ui,sans-serif;cursor:pointer;transition:background .25s,border-color .25s,transform .2s,box-shadow .25s}
 .ax-tab .ico{width:18px;height:18px;opacity:.85}
 .ax-tab em{font-style:normal;font-size:12px;font-weight:700;min-width:22px;padding:3px 6px;border-radius:999px;background:rgba(255,255,255,.1);text-align:center}

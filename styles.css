@@ -868,3 +868,14 @@ body{background:var(--bg);color:var(--ink);font-family:Jakarta,system-ui,-apple-
 .badge i::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:#FF1F7A;opacity:.35;animation:pulse 2.4s ease-out infinite}
 @keyframes pulse{0%{transform:scale(.6);opacity:.45}100%{transform:scale(1.8);opacity:0}}
 @media (prefers-reduced-motion:reduce){.hx .grad .w{animation:none;opacity:1;transform:none}.badge i::after{animation:none}}
+
+/* round 10 (Dec 20): sections size to their content instead of filling the whole screen, like big apps' sites */
+section.blk{min-height:0}
+.hero,section.hero{min-height:100svh}
+.blk{padding:112px 0}
+@media (max-width:700px){.blk{padding:80px 0}}
+/* purpose: soft brand light so the statement feels intentional, not empty */
+#why{position:relative;overflow:hidden}
+#why::before{content:"";position:absolute;left:50%;top:50%;width:min(900px,120vw);height:520px;transform:translate(-50%,-50%);background:radial-gradient(40% 50% at 35% 50%,rgba(1,206,80,.10),transparent 70%),radial-gradient(40% 50% at 65% 50%,rgba(255,31,122,.08),transparent 70%);pointer-events:none;z-index:0}
+#why .wrap{position:relative;z-index:1}
+#why .say{font-size:clamp(28px,4.2vw,52px);line-height:1.12}

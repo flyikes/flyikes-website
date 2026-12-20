@@ -2,7 +2,7 @@
 "use strict";
 var d=document,h=d.documentElement;h.classList.add('js');
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var V='202612210115';
+var V='202612210135';
 
 /* header turns solid after the top */
 var top=d.querySelector('.top'),tk=false;
@@ -106,4 +106,26 @@ if(t.scrollIntoView&&window.innerWidth<=720){var r=t.parentNode;r.scrollTo({left
 tabs.forEach(function(t,i){t.addEventListener('click',function(){go(t);});t.addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowRight')n=tabs[(i+1)%tabs.length];else if(k==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];else if(k==='Home')n=tabs[0];else if(k==='End')n=tabs[tabs.length-1];if(n){e.preventDefault();go(n,1);}});});
 if(matchMedia('(hover:hover)').matches)w.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.ax-c');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');},{passive:true});
 var n=w.querySelector('.ax-n');if(n&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var T=+n.dataset.n;var o=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;o.disconnect();var s=null;function st(ts){if(!s)s=ts;var k=Math.min(1,(ts-s)/1100);n.textContent=Math.round(T*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st);}requestAnimationFrame(st);},{threshold:.6});o.observe(n);}
+})();
+/* r15: live bento */
+(function(){var b=document.querySelector('.bento');if(!b)return;var red=matchMedia('(prefers-reduced-motion: reduce)').matches,on=false,svg=b.querySelector('.lv-map svg');
+function setOn(v){on=v;b.classList.toggle('live',v);if(svg&&svg.pauseAnimations){v&&!red?svg.unpauseAnimations():svg.pauseAnimations();}}
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){setOn(es[0].isIntersecting);},{threshold:.05}).observe(b);}else setOn(true);
+if(red&&svg&&svg.pauseAnimations)svg.pauseAnimations();
+/* scramble chat text */
+var sc=b.querySelector('.scr');if(sc&&!red){var ph=sc.dataset.p.split('|'),k=0,G='!<>-_/[]{}=+*^?#',busy=false;setInterval(function(){if(!on||busy)return;busy=true;k=(k+1)%ph.length;var t=ph[k],n=0,len=Math.max(t.length,sc.textContent.length);sc.classList.add('mix');var iv=setInterval(function(){n++;var out='';for(var i=0;i<t.length;i++){out+=i<n/2?t[i]:(t[i]===' '?' ':G[Math.random()*G.length|0]);}sc.textContent=out;if(n/2>=t.length){clearInterval(iv);sc.textContent=t;sc.classList.remove('mix');busy=false;}},40);},3600);}
+/* tic-tac-toe */
+var bs=[].slice.call(b.querySelectorAll('.ttt button')),st=b.querySelector('.tst'),g=['','','','','','','','',''],over=false,W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function win(p){for(var i=0;i<8;i++){var w=W[i];if(g[w[0]]===p&&g[w[1]]===p&&g[w[2]]===p)return w;}return null;}
+function put(i,p){g[i]=p;var e=bs[i];e.textContent=p==='x'?'X':'O';e.classList.add(p,'pop');e.disabled=true;e.setAttribute('aria-label','Square '+(i+1)+', '+(p==='x'?'X':'O'));}
+function reset(){g=['','','','','','','','',''];over=false;bs.forEach(function(e,i){e.textContent='';e.className='';e.disabled=false;e.setAttribute('aria-label','Square '+(i+1));});st.textContent='Your turn. Tap a square.';}
+function end(msg,w){over=true;st.textContent=msg;if(w)w.forEach(function(i){bs[i].classList.add('w');});bs.forEach(function(e){e.disabled=true;});setTimeout(reset,1800);}
+function ai(){var free=g.map(function(v,i){return v?-1:i;}).filter(function(i){return i>=0;});
+ function pick(p){for(var j=0;j<free.length;j++){g[free[j]]=p;var w=win(p);g[free[j]]='';if(w)return free[j];}return -1;}
+ var m=pick('o');if(m<0)m=pick('x');if(m<0&&!g[4])m=4;if(m<0)m=free[Math.random()*free.length|0];return m;}
+bs.forEach(function(e,i){e.addEventListener('click',function(){if(over||g[i])return;put(i,'x');var w=win('x');if(w)return end('You win! Nice one.',w);if(g.indexOf('')<0)return end("It's a draw.");st.textContent='Thinking…';bs.forEach(function(x){x.disabled=true;});setTimeout(function(){var m=ai();put(m,'o');var w2=win('o');bs.forEach(function(x,j){if(!g[j])x.disabled=false;});if(w2)return end('Flyikes wins this one.',w2);if(g.indexOf('')<0)return end("It's a draw.");st.textContent='Your turn.';},420);});});
+/* cheer */
+var cb=b.querySelector('.chb'),hz=b.querySelector('.hz'),hs=cb?cb.innerHTML:'';
+function burst(n){if(!hz)return;for(var i=0;i<n;i++){var s=document.createElement('span');s.innerHTML=hs;s.style.setProperty('--x',(Math.random()*120-60)+'px');s.style.setProperty('--s',(.7+Math.random()*.8).toFixed(2));s.style.setProperty('--r',(Math.random()*50-25)+'deg');s.style.animationDelay=(i*70)+'ms';s.style.color=['#FF007A','#FF3B35','#FF6410','#FF8A00'][i%4];hz.appendChild(s);setTimeout(function(x){x.remove();},1700+i*70,s);}}
+if(cb){cb.addEventListener('click',function(){cb.classList.remove('beat');void cb.offsetWidth;cb.classList.add('beat');if(!red)burst(7);});if(!red)setInterval(function(){if(on&&document.visibilityState==='visible')burst(3);},4200);}
 })();

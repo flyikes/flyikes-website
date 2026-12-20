@@ -2,7 +2,7 @@
 "use strict";
 var d=document,h=d.documentElement;h.classList.add('js');
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var V='202612201905';
+var V='202612201930';
 
 /* header turns solid after the top */
 var top=d.querySelector('.top'),tk=false;
@@ -94,3 +94,6 @@ function apply(){raf=0;fl.forEach(function(e,i){var k=(i%3+1)*7;e.style.translat
 if(st)addEventListener('pointermove',function(e){px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;if(!raf)raf=requestAnimationFrame(apply);},{passive:true});
 d.querySelectorAll('.row').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});});
 })();
+/* r12: hero words rise in once, in English */
+(function(){var h=document.querySelector('.hero h1');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.lang!=='en')return;
+h.innerHTML=h.textContent.trim().split(/\s+/).map(function(w,i){return '<span class="hw" style="--i:'+i+'"><span>'+w.replace(/</g,'&lt;')+'</span></span>';}).join(' ');})();

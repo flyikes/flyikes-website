@@ -551,3 +551,4 @@ body{background:#0D0C0F linear-gradient(180deg,#0B0B0D 0%,#140F15 8%,#21101D 20%
 @keyframes bp{0%{box-shadow:0 0 0 0 rgba(255,138,0,.6)}100%{box-shadow:0 0 0 10px rgba(255,138,0,0)}}
 @media (max-width:600px){.brand .wm{height:24px}}
 @media (max-width:380px){.brand span{display:inline}.brand .wm{display:none}}
+.top.solid{background:rgba(13,12,15,.86)}

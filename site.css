@@ -1152,3 +1152,15 @@ main{overflow-x:clip}
 /* one continuous page: no hard section edges */
 .vision,.end,.sec{background:transparent}
 .vision{padding-top:70px}
+/* r37: straight headings (no slant), music button */
+@keyframes kin{from{transform:translateY(22px)}to{transform:none}}
+.mus{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border-radius:22px;background:rgba(255,255,255,.1);border:1px solid var(--line);color:#fff;cursor:pointer}
+.mus .ico{width:19px;height:19px}
+.mus .eq{display:none;align-items:flex-end;gap:2px;height:14px}
+.mus .eq i{display:block;width:3px;height:14px;border-radius:2px;background:linear-gradient(#FF8A00,#FF007A);transform-origin:50% 100%;animation:eq .9s ease-in-out infinite}
+.mus .eq i:nth-child(2){animation-delay:-.3s}.mus .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.mus.on .mi{display:none}.mus.on .eq{display:flex}
+@media (max-width:900px){.mus{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){.mus .eq i{animation:none}}
+.mcred{margin-top:4px;font-size:12px;opacity:.7}

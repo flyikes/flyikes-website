@@ -2,7 +2,7 @@
 "use strict";
 var d=document,h=d.documentElement;h.classList.add('js');
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var V='202612211208';
+var V='202612211209';
 
 /* header turns solid after the top */
 var top=d.querySelector('.top'),tk=false;
@@ -143,3 +143,6 @@ var dk=document.querySelector('.deck');if(dk&&matchMedia('(pointer:fine)').match
 if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){[].forEach.call(document.querySelectorAll('.btn,.paybtn'),function(b){
 b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();var x=(e.clientX-r.left-r.width/2)*.25,y=(e.clientY-r.top-r.height/2)*.35;b.style.transform='translate('+x+'px,'+y+'px)';});
 b.addEventListener('pointerleave',function(){b.style.transform='';});});}})();
+
+/* r37: tap-to-play background music (browsers block sound without a tap) */
+(function(){var b=document.querySelector('.mus');if(!b)return;var a=null;function set(on){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'Pause music':'Play music');}b.addEventListener('click',function(){if(!a){a=new Audio('music.mp3?v=1');a.loop=true;a.volume=.55;a.addEventListener('pause',function(){set(false);});a.addEventListener('play',function(){set(true);});}if(a.paused){var p=a.play();if(p&&p.catch)p.catch(function(){set(false);});}else a.pause();});document.addEventListener('visibilitychange',function(){if(document.hidden&&a&&!a.paused)a.pause();});})();

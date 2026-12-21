@@ -769,3 +769,12 @@ body{background:#0D0C0F linear-gradient(180deg,#0B0B0D 0%,#140F15 8%,#21101D 20%
 @media (max-width:600px){.stage{--s:48px}.hero .badge{margin-top:18px}}
 /* r17c: icons move together so the ring pattern always stays even */
 .stage .fl{animation-delay:0s!important}
+/* r17d: compact principle cards on phones (icon left, text right) */
+@media (max-width:600px){
+.prin{gap:12px}
+.prin .pc{display:grid;grid-template-columns:52px 1fr;column-gap:16px;align-items:start;padding:20px;border-radius:22px}
+.prin .pc .num{display:none}
+.prin .pc .ic{grid-row:1/3;width:52px;height:52px;border-radius:16px;margin:0}
+.prin .pc h3{margin:2px 0 4px;font-size:18px}
+.prin .pc p{margin:0;font-size:15px;line-height:1.5}
+}

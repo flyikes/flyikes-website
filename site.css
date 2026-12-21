@@ -1106,7 +1106,7 @@ main{overflow-x:clip}
 .top.solid{background:rgba(14,10,16,.97)}
 .tc{background:rgba(30,26,34,.86)}
 .tc.me{background:linear-gradient(90deg,#FF007A,#FF6410)}
-.hl,.vg{animation:none!important}
+.hl,.vg,.btn.wh,.paybtn,.btn.wh::after,.paybtn::after{animation:none!important}
 .grid3d i{animation-duration:2.4s}
 .trl-hearts .th:nth-child(n+4){display:none}
 }
@@ -1152,33 +1152,3 @@ main{overflow-x:clip}
 /* one continuous page: no hard section edges */
 .vision,.end,.sec{background:transparent}
 .vision{padding-top:70px}
-/* r35 luxury: Playfair Display (SIL Open Font License) for headings, slow reveals, light sweeps, silk sheen, showroom floor */
-@font-face{font-family:Serif;src:url(serif.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:Serif;src:url(serif-i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-body{background:#08070A}
-.disp,.vbig,.end h2{font-family:Serif,Georgia,"Times New Roman",serif;font-weight:400;text-transform:none;letter-spacing:-.015em;line-height:1.06}
-.hero h1{font-size:clamp(40px,5.4vw,80px);line-height:1.04}
-.hero h1 .hw:last-child>span,.vg{font-style:italic}
-.vbig{line-height:1}
-.kick,.badge{letter-spacing:.22em;text-transform:uppercase;font-size:11.5px}
-@keyframes kin{from{transform:translateY(28px)}to{transform:none}}
-@keyframes shine{0%,62%{transform:skewX(-20deg) translateX(0)}100%{transform:skewX(-20deg) translateX(480%)}}
-/* hero stage */
-.hero{isolation:isolate}
-.silk{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
-.silk::before{content:"";position:absolute;left:50%;top:38%;width:180vmax;height:180vmax;margin:-90vmax 0 0 -90vmax;background:conic-gradient(from 0deg,#08070A 0deg,#2a0b1c 40deg,#08070A 75deg,#1d0a14 130deg,#08070A 170deg,#331019 220deg,#08070A 260deg,#24091a 310deg,#08070A 360deg);-webkit-mask:radial-gradient(closest-side,#000 18%,transparent 70%);mask:radial-gradient(closest-side,#000 18%,transparent 70%);opacity:.9;animation:silk 70s linear infinite;will-change:transform}
-@keyframes silk{to{transform:rotate(360deg)}}
-.dawn{position:absolute;inset:0;background:#000;z-index:5;pointer-events:none;animation:dawn 1.8s cubic-bezier(.4,0,.2,1) .1s both}
-@keyframes dawn{to{opacity:0;visibility:hidden}}
-.deck{width:min(300px,62vw);perspective:1100px}
-.deck::before{inset:-10% -60% 10%;background:radial-gradient(closest-side,rgba(255,0,122,.22),rgba(255,100,16,.08) 55%,transparent)}
-.deck::after{content:"";position:absolute;left:-55%;right:-55%;bottom:-2px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55) 35%,rgba(255,255,255,.55) 65%,transparent);box-shadow:0 0 18px 2px rgba(255,170,190,.25)}
-.dk-m{animation:rise 1.8s cubic-bezier(.2,.7,.2,1) .2s both}
-@keyframes rise{from{transform:translateY(40px) scale(.94)}}
-.dk-m::after{content:"";position:absolute;top:-20%;left:-70%;width:45%;height:140%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg) translateX(0);animation:sweep 6.5s ease-in-out 2s infinite;pointer-events:none;z-index:3}
-@keyframes sweep{0%,70%{transform:skewX(-18deg) translateX(0)}100%{transform:skewX(-18deg) translateX(520%)}}
-.refl{position:absolute;left:0;right:0;top:100%;width:100%;height:38%;object-fit:cover;object-position:bottom;transform:scaleY(-1);border-radius:26px 26px 0 0;opacity:.22;-webkit-mask:linear-gradient(0deg,transparent 30%,#000);mask:linear-gradient(0deg,transparent 30%,#000);pointer-events:none}
-.hero .ht{animation:rise 1.8s cubic-bezier(.2,.7,.2,1) .5s both}
-@media (max-width:900px){.deck{width:min(230px,58vw);margin:6px auto 70px}}
-@media (min-width:901px){.deck{width:320px;margin-bottom:110px}}
-@media (prefers-reduced-motion:reduce){.silk::before,.dk-m,.dk-m::after,.hero .ht{animation:none!important}.dawn{display:none}}

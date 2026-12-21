@@ -852,3 +852,7 @@ body{background:#0D0C0F linear-gradient(180deg,#0B0B0D 0%,#140F15 8%,#21101D 20%
 @media (prefers-reduced-motion:reduce){.lnsvg,.lnsvg *{animation:none!important}}
 .lnsvg{width:124px;height:124px}
 @media (max-width:600px){.lnsvg{width:104px;height:104px}}
+/* r18e: Discord-like pop on reveal (grows a little as it fades in) */
+.js .rv{transform:translateY(40px) scale(.94);transition:opacity .9s var(--ease),transform 1s cubic-bezier(.2,.9,.25,1.15)}
+.js .rv.in{transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{transform:none}}

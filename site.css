@@ -1017,3 +1017,10 @@ main{overflow-x:clip}
 }
 @supports not (animation-timeline:view()){.trl{height:auto}.trl-pin{position:relative;height:70vh}}
 @media (prefers-reduced-motion:reduce){.spd::before,.trl-w,.trl-v,.hd .disp,.fnd h2,.wl h2,.sup h2,.inv h2,.end h2,.india h2{animation:none!important}.trl{height:auto}.trl-pin{position:relative;height:70vh}.trl-w1,.trl-w2{display:none}}
+/* r28b speed lines: two offset layers, slight tilt, so streaks don't line up */
+.spd::before,.spd::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;transform-origin:50% 50%}
+.spd::before{width:calc(100% + 380px);background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 70px,transparent 70px 190px,rgba(255,255,255,.25) 190px 230px,transparent 230px 380px);-webkit-mask:repeating-linear-gradient(0deg,#000 0 1px,transparent 1px 29px);mask:repeating-linear-gradient(0deg,#000 0 1px,transparent 1px 29px);animation:spd1 .38s linear infinite}
+.spd::after{width:calc(100% + 610px);background:repeating-linear-gradient(90deg,rgba(255,138,0,.55) 0 120px,transparent 120px 610px);-webkit-mask:repeating-linear-gradient(0deg,transparent 0 13px,#000 13px 14.5px,transparent 14.5px 47px);mask:repeating-linear-gradient(0deg,transparent 0 13px,#000 13px 14.5px,transparent 14.5px 47px);animation:spd2 .55s linear infinite}
+@keyframes spd1{from{transform:rotate(-6deg) translateX(0)}to{transform:rotate(-6deg) translateX(-380px)}}
+@keyframes spd2{from{transform:rotate(-6deg) translateX(0)}to{transform:rotate(-6deg) translateX(-610px)}}
+@media (prefers-reduced-motion:reduce){.spd::after{animation:none!important}}

@@ -1164,3 +1164,9 @@ main{overflow-x:clip}
 @media (max-width:900px){.mus{width:40px;height:40px}}
 @media (prefers-reduced-motion:reduce){.mus .eq i{animation:none}}
 .mcred{margin-top:4px;font-size:12px;opacity:.7}
+/* r38: orange brand mist behind hero, ambition and ending (transform-only drift) */
+.mist i{background-image:url(fog-o.webp?v=1)}
+.mist i:nth-child(1){--o:.42}.mist i:nth-child(2){--o:.34}
+.mist::after{background:radial-gradient(80% 100% at 50% 100%,rgba(255,100,16,.2),rgba(255,0,122,.08) 50%,transparent 80%)}
+.hero .mist{z-index:0}.hero>.wrap,.hero .facts,.hero .cta{position:relative;z-index:1}
+@media (max-width:900px){.mist i:nth-child(1){--d:120s}.mist i:nth-child(2){--d:90s}}

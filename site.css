@@ -1183,5 +1183,5 @@ main{overflow-x:clip}
 /* r40: no mist anywhere */
 .mist{display:none}
 /* r41: clean upright letters everywhere: heading font is now Plus Jakarta Sans ExtraBold, nothing italic or slanted */
-.disp,.vbig,.hero h1{letter-spacing:-.025em}
+.disp,.vbig,.hero h1{letter-spacing:-.01em;word-spacing:.06em}
 em,i,cite,.vg,.hl{font-style:normal}

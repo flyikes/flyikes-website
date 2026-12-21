@@ -988,3 +988,32 @@ img.fimg{object-fit:cover;padding:0;display:block;background:#2a1f2a}
 @supports (animation-timeline:view(inline)){@keyframes rtilt{0%{transform:perspective(900px) rotateY(32deg) scale(.86)}50%{transform:perspective(900px) rotateY(0) scale(1)}100%{transform:perspective(900px) rotateY(-32deg) scale(.86)}}.rgrid .reel{animation:rtilt linear both;animation-timeline:view(inline)}}
 .btn,.paybtn{will-change:auto}
 @media (prefers-reduced-motion:reduce){.sprog,.vt-o span,.rgrid .reel{animation:none!important}.sprog{display:none}}
+/* r28 game-trailer layer: scroll film, speed lines, kinetic type */
+main{overflow-x:clip}
+.spd{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;-webkit-mask:radial-gradient(ellipse 70% 60% at 50% 50%,transparent 30%,#000 75%);mask:radial-gradient(ellipse 70% 60% at 50% 50%,transparent 30%,#000 75%)}
+.spd::before{content:"";position:absolute;top:0;bottom:0;left:0;width:calc(100% + 520px);background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 90px,transparent 90px 260px),repeating-linear-gradient(90deg,rgba(255,138,0,.5) 0 40px,transparent 40px 520px);-webkit-mask:repeating-linear-gradient(0deg,#000 0 1.5px,transparent 1.5px 23px);mask:repeating-linear-gradient(0deg,#000 0 1.5px,transparent 1.5px 23px);animation:spd .45s linear infinite}
+@keyframes spd{to{transform:translateX(-520px)}}
+.spd-h{opacity:.28}
+.trl{position:relative;height:300vh;view-timeline-name:--trl;background:#000}
+.trl-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.trl-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.25) contrast(1.1)}
+.trl-shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.15),rgba(0,0,0,.8) 80%),linear-gradient(120deg,rgba(255,0,122,.35),rgba(255,138,0,.25))}
+.trl .spd{opacity:.7}
+.trl-w{position:absolute;z-index:2;margin:0;font:800 clamp(58px,17vw,260px)/.9 Display,sans-serif;text-transform:uppercase;letter-spacing:-.03em;font-style:italic;color:#fff;text-shadow:0 0 50px rgba(255,0,122,.65),0 6px 0 rgba(0,0,0,.35);white-space:nowrap}
+.trl-w1,.trl-w2{display:none}
+.trl-cap{position:absolute;bottom:7%;left:0;right:0;z-index:2;margin:0;text-align:center;font:700 13px/1 Jakarta,sans-serif;letter-spacing:.35em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+@supports (animation-timeline:view()){
+.trl-w1,.trl-w2{display:block}
+@keyframes tw{0%{transform:translateX(130vw) skewX(-20deg) scale(1.15)}35%,62%{transform:translateX(0) skewX(-10deg) scale(1)}100%{transform:translateX(-140vw) skewX(-24deg) scale(1.15)}}
+@keyframes tw3{0%{transform:translateX(130vw) skewX(-20deg) scale(1.2)}60%{transform:translateX(0) skewX(-10deg) scale(1)}100%{transform:translateX(0) skewX(-6deg) scale(1.18)}}
+@keyframes tz{from{transform:scale(1.6)}to{transform:scale(1)}}
+.trl-w{animation:tw linear both;animation-timeline:--trl}
+.trl-w1{animation-range:contain 0% contain 36%}
+.trl-w2{animation-range:contain 32% contain 66%}
+.trl-w3{animation:tw3 linear both;animation-timeline:--trl;animation-range:contain 62% contain 100%}
+.trl-v{animation:tz linear both;animation-timeline:--trl;animation-range:contain 0% contain 100%}
+@keyframes kin{from{transform:translateX(-14%) skewX(-14deg)}to{transform:none}}
+.hd .disp,.fnd h2,.wl h2,.sup h2,.inv h2,.end h2,.india h2{animation:kin linear both;animation-timeline:view();animation-range:entry 0% cover 32%}
+}
+@supports not (animation-timeline:view()){.trl{height:auto}.trl-pin{position:relative;height:70vh}}
+@media (prefers-reduced-motion:reduce){.spd::before,.trl-w,.trl-v,.hd .disp,.fnd h2,.wl h2,.sup h2,.inv h2,.end h2,.india h2{animation:none!important}.trl{height:auto}.trl-pin{position:relative;height:70vh}.trl-w1,.trl-w2{display:none}}

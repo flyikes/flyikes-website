@@ -820,8 +820,8 @@ body{background:#0D0C0F linear-gradient(180deg,#0B0B0D 0%,#140F15 8%,#21101D 20%
 .mzp .mz{display:block;width:104px;height:104px;transform:translateY(14px);animation:peek 6s cubic-bezier(.5,0,.3,1.4) infinite}
 .mz .ey{transform-box:view-box;transform-origin:60px 62px;animation:blink 5s infinite}
 .mz .pu{animation:look 6s ease-in-out infinite}
-.mz .wl{transform-box:view-box;transform-origin:26px 72px;animation:flapl 1.6s ease-in-out infinite}
-.mz .wr{transform-box:view-box;transform-origin:94px 72px;animation:flapr 1.6s ease-in-out infinite}
+.mz .mwl{transform-box:view-box;transform-origin:26px 72px;animation:flapl 1.6s ease-in-out infinite}
+.mz .mwr{transform-box:view-box;transform-origin:94px 72px;animation:flapr 1.6s ease-in-out infinite}
 .mz .wv{transform-box:view-box;transform-origin:96px 66px;animation:wave 1.1s ease-in-out infinite}
 @keyframes peek{0%,62%,100%{transform:translateY(14px)}72%{transform:translateY(70px)}82%{transform:translateY(8px)}88%{transform:translateY(16px)}}
 @keyframes blink{0%,44%,48%,90%,94%,100%{transform:scaleY(1)}46%,92%{transform:scaleY(.1)}}

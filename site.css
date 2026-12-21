@@ -1096,3 +1096,17 @@ main{overflow-x:clip}
 .trl::after{bottom:0;background:linear-gradient(0deg,#150F15,rgba(21,15,21,0))}
 .trl-w{font-size:clamp(52px,15vw,240px)}
 @supports (animation-timeline:view()){@keyframes tw3{0%{transform:scale(2.2)}55%,100%{transform:scale(1)}}}
+/* r33: smooth on phones. No live blur, no repainting gradients, no filters on playing video */
+.trl-v{filter:none}
+.trl-w{text-shadow:none;will-change:transform}
+.trl-w1,.trl-w2{text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.grid3d{contain:strict}
+@media (max-width:900px),(pointer:coarse){
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.top.solid{background:rgba(14,10,16,.97)}
+.tc{background:rgba(30,26,34,.86)}
+.tc.me{background:linear-gradient(90deg,#FF007A,#FF6410)}
+.hl,.vg,.btn.wh,.paybtn,.btn.wh::after,.paybtn::after{animation:none!important}
+.grid3d i{animation-duration:2.4s}
+.trl-hearts .th:nth-child(n+4){display:none}
+}

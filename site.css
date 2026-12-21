@@ -1065,3 +1065,13 @@ main{overflow-x:clip}
 }
 @media (max-width:600px){.trl-chat{bottom:20%}.tc{font-size:14px;padding:10px 14px}}
 @media (prefers-reduced-motion:reduce){.th{animation:none!important;display:none}.tc,.trl-bars b{animation:none!important}}
+/* r31: trailer, clean and cinematic (no warm haze) */
+.trl-v{filter:contrast(1.06) saturate(1.05)}
+.trl-shade{background:linear-gradient(180deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.18) 26%,rgba(0,0,0,.18) 62%,rgba(0,0,0,.85) 100%),radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.55) 100%)}
+.trl-w{font-style:normal;letter-spacing:-.02em;text-shadow:0 8px 40px rgba(0,0,0,.55)}
+.trl-w1,.trl-w2{color:transparent;-webkit-text-stroke:2px #fff}
+@supports (animation-timeline:view()){
+@keyframes tw{0%{transform:scale(3.2)}30%,60%{transform:scale(1)}100%{transform:translateY(-38vh) scale(.5)}}
+@keyframes tw3{0%{transform:scale(3.4)}55%{transform:scale(1)}100%{transform:scale(1.12)}}
+@keyframes tz{from{transform:scale(1.25)}to{transform:scale(1)}}
+}

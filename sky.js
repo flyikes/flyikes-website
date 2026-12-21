@@ -3,7 +3,7 @@
 var hero=document.querySelector('.hero');if(!hero)return;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var c=document.createElement('canvas');c.className='glsky';c.setAttribute('aria-hidden','true');
-var gl=c.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false,powerPreference:'low-power'});if(!gl)return;
+var gl=c.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false,powerPreference:'low-power'});if(!gl){hero.setAttribute("data-sky","nogl");return;}
 var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 var fs='precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;'+
 'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'+
@@ -35,5 +35,5 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(es){on=es[
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&on)requestAnimationFrame(fr);});
 function fr(now){if(!on||document.hidden)return;requestAnimationFrame(fr);if(now-last<33)return;last=now;
 mx+=(tx-mx)*.05;my+=(ty-my)*.05;gl.uniform2f(uR,c.width,c.height);gl.uniform1f(uT,(now-t0)/1000);gl.uniform2f(uM,mx,my);gl.drawArrays(gl.TRIANGLES,0,3);}
-requestAnimationFrame(function(){c.classList.add('on');fr(performance.now());});
+hero.setAttribute("data-sky","on");requestAnimationFrame(function(){c.classList.add("on");fr(performance.now());});
 })();

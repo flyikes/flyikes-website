@@ -807,10 +807,7 @@ body{background:#0D0C0F linear-gradient(180deg,#0B0B0D 0%,#140F15 8%,#21101D 20%
 @supports (animation-timeline:view()){
 .dr{animation:drift linear both;animation-timeline:view();animation-range:cover}
 @keyframes drift{from{transform:translateY(160px)}to{transform:translateY(-160px)}}
-.js .row.rv,.js .fnd.rv,.js .sup.rv,.js .inv.rv,.js .india.rv,.js .wl.rv{opacity:1;transform:none;transition:none;animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 32%}
-@keyframes grow{from{transform:translateY(60px) scale(.9)}to{transform:none}}
-.row .vis{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
-@keyframes settle{from{transform:scale(.9) rotate(-2deg)}to{transform:none}}
+
 }
 @media (prefers-reduced-motion:reduce){.dr,.dr i,.row .vis{animation:none!important}.js .row.rv,.js .fnd.rv,.js .sup.rv,.js .inv.rv,.js .india.rv{animation:none!important;opacity:1;transform:none}}
 /* r18b: Flyikes' own little character, peeking over the top of a card (clip at the card's edge) */

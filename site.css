@@ -1075,3 +1075,11 @@ main{overflow-x:clip}
 @keyframes tw3{0%{transform:scale(3.4)}55%{transform:scale(1)}100%{transform:scale(1.12)}}
 @keyframes tz{from{transform:scale(1.25)}to{transform:scale(1)}}
 }
+.trl-w1,.trl-w2{color:#fff;-webkit-text-stroke:0}
+@supports (animation-timeline:view()){
+.trl-w{transform:scale(0)}
+@keyframes tw{0%{transform:scale(3.2)}30%,60%{transform:scale(1)}100%{transform:translateY(-34vh) scale(.15)}}
+.trl-w1,.trl-w2{animation-fill-mode:none}
+.trl-w3{animation-fill-mode:forwards}
+}
+@media (prefers-reduced-motion:reduce){.trl-w{transform:none}}

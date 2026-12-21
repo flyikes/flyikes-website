@@ -853,7 +853,7 @@ body{background:#0D0C0F linear-gradient(180deg,#0B0B0D 0%,#140F15 8%,#21101D 20%
 .lnsvg{width:124px;height:124px}
 @media (max-width:600px){.lnsvg{width:104px;height:104px}}
 /* r18e: Discord-like pop on reveal (grows a little as it fades in) */
-.js .rv{transform:translateY(40px) scale(.94);transition:opacity .9s var(--ease),transform 1s cubic-bezier(.2,.9,.25,1.15)}
+.js .rv{transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .js .rv.in{transform:none}
 @media (prefers-reduced-motion:reduce){.js .rv{transform:none}}
 /* r19b: nothing may spill past the card on small phones (Redmi Note 10S Chrome is ~360px wide) */
@@ -926,3 +926,7 @@ img.mav{object-fit:cover;padding:0;background:#f6e9f3;display:block}
 /* r22 one purpose section: principles sit under the purpose line */
 #why .prin{margin-top:56px}
 @media (max-width:600px){#why .prin{margin-top:36px}}
+/* r23 clean look: real faces in place of mascots, no bird spacing */
+img.pav{object-fit:cover;background:#2a1f2a;border:2px solid rgba(255,255,255,.85)}
+@media (max-width:600px){.sup,.wl{margin-top:0!important}}
+.lion{margin-bottom:18px}

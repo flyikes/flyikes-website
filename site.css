@@ -856,3 +856,21 @@ body{background:#0D0C0F linear-gradient(180deg,#0B0B0D 0%,#140F15 8%,#21101D 20%
 .js .rv{transform:translateY(40px) scale(.94);transition:opacity .9s var(--ease),transform 1s cubic-bezier(.2,.9,.25,1.15)}
 .js .rv.in{transform:none}
 @media (prefers-reduced-motion:reduce){.js .rv{transform:none}}
+/* r19b: nothing may spill past the card on small phones (Redmi Note 10S Chrome is ~360px wide) */
+@media (max-width:760px){
+.sup,.inv{grid-template-columns:minmax(0,1fr)!important}
+.sup>*,.inv>*,.pay,.inv .txt,.row>*{min-width:0}
+.cta .btn,.cta.l .btn{max-width:100%;white-space:normal;text-align:center;height:auto;min-height:54px;padding:12px 20px;line-height:1.2}
+.sup h2,.inv h2,.row h2,.wl h2{overflow-wrap:break-word}
+}
+@media (max-width:420px){
+.sup,.inv{padding:26px 18px}
+.pay{padding:20px 16px}
+.upi code{font-size:clamp(11.5px,3.45vw,14px)}
+.upi button{padding:7px 12px}
+.mom{transform:scale(.7)}
+.sup h2,.inv h2{font-size:clamp(26px,8.2vw,34px)}
+}
+@media (max-width:380px){.brand span{display:none}.brand .wm{display:block;height:20px}.top .btn.sm{padding:0 14px;font-size:13px}}
+/* character: duck less, so the eyes always show */
+@keyframes peek{0%,62%,100%{transform:translateY(0)}72%{transform:translateY(38%)}82%{transform:translateY(-6%)}88%{transform:translateY(2%)}}

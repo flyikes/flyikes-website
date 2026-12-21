@@ -952,3 +952,24 @@ img.fimg{object-fit:cover;padding:0;display:block;background:#2a1f2a}
 .paybtn .ico{flex-shrink:0;width:22px;height:22px}
 @media (max-width:420px){.paybtn{height:56px;font-size:clamp(14px,4.3vw,17px);gap:8px;padding:0 16px}.paybtn .ico{width:20px;height:20px}}
 @media (max-width:600px){img.fimg{width:128px;height:128px}}
+/* r26 energy: moving gradients, vision line, faster band, button shine */
+@keyframes gshift{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.hl,.vg{background:linear-gradient(90deg,#FF007A,#FF3B35,#FF8A00,#FF3B35,#FF007A);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gshift 5s linear infinite}
+.vision{position:relative;padding:120px 0 90px;text-align:center;overflow:hidden}
+.vision::before{content:"";position:absolute;left:50%;top:50%;width:min(1100px,150vw);height:520px;transform:translate(-50%,-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(255,0,122,.22),rgba(255,100,16,.12) 45%,transparent 72%);pointer-events:none}
+.vision .wrap{position:relative}
+.vbig{margin:22px 0 0;font:800 clamp(46px,10.5vw,148px)/.92 Display,sans-serif;text-transform:uppercase;letter-spacing:-.02em;color:#fff}
+.vl{display:block}
+.vsub{max-width:620px;margin:30px auto 0;color:var(--w80);font-size:clamp(16px,1.6vw,19px);line-height:1.55}
+@supports (animation-timeline:view()){
+@keyframes vin1{from{transform:translateX(-14%)}to{transform:none}}
+@keyframes vin2{from{transform:translateX(14%)}to{transform:none}}
+.vl1{animation:vin1 linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+.vl2{animation:vin2 linear both,gshift 5s linear infinite;animation-timeline:view(),auto;animation-range:entry 0% cover 45%,normal}
+}
+@media (max-width:600px){.vision{padding:84px 0 60px}.vbig{font-size:clamp(40px,12.5vw,64px)}}
+.bt{animation-duration:22s}
+.btn.wh,.paybtn,.btn.gr{position:relative;overflow:hidden;isolation:isolate}
+.btn.wh::after,.paybtn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite;pointer-events:none;z-index:1}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.hl,.vg,.vl1,.vl2,.btn.wh::after,.paybtn::after{animation:none!important}}

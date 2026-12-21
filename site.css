@@ -778,3 +778,38 @@ body{background:#0D0C0F linear-gradient(180deg,#0B0B0D 0%,#140F15 8%,#21101D 20%
 .prin .pc h3{margin:2px 0 4px;font-size:18px}
 .prin .pc p{margin:0;font-size:15px;line-height:1.5}
 }
+/* r17e: UPI ID stays on one line on small phones */
+.upi button{flex-shrink:0}
+@media (max-width:420px){.upi{padding:8px 8px 8px 14px}.upi code{font-size:14px;letter-spacing:-.02em;overflow-wrap:normal;white-space:nowrap}}
+@media (max-width:350px){.upi code{font-size:12.5px}}
+/* r18: Discord-style motion. Floating glass tiles that drift past as you scroll (depth), and panels that grow into place */
+#features,#all,#india,#support,#faq{position:relative;overflow-x:clip}
+#features>.wrap,#all>.wrap,#india>.wrap,#support>.wrap,#faq>.wrap{position:relative;z-index:1}
+.dr{position:absolute;z-index:0;width:var(--z,84px);height:var(--z,84px);pointer-events:none}
+.dr i{display:grid;place-items:center;width:100%;height:100%;border-radius:30%;color:#fff;transform:rotate(var(--r,-12deg));animation:drb 7s ease-in-out infinite;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 30px 60px -20px rgba(255,0,122,.55)}
+.dr .ico{width:44%;height:44%}
+.dr.g1 i{background:linear-gradient(145deg,#FF5AA8,#FF007A)}
+.dr.g2 i{background:linear-gradient(145deg,#FF7A50,#FF3B35)}
+.dr.g3 i{background:linear-gradient(145deg,#FFB040,#FF6410)}
+.dr.bl{filter:blur(3px);opacity:.75}
+@keyframes drb{50%{transform:rotate(calc(var(--r,-12deg) * -1)) translateY(-14px)}}
+.d1{left:-28px;top:12%;--z:92px;--r:-14deg}
+.d2{right:-34px;top:38%;--z:110px;--r:12deg}
+.d3{left:-22px;top:70%;--z:72px;--r:10deg}
+.d4{right:-26px;top:4%;--z:80px;--r:14deg}
+.d5{left:-40px;top:58%;--z:104px;--r:-10deg}
+.d6{left:-30px;top:8%;--z:86px;--r:-12deg}
+.d7{right:-28px;top:6%;--z:88px;--r:12deg}
+.d8{left:-36px;top:62%;--z:96px;--r:-14deg}
+.d9{right:-24px;top:16%;--z:70px;--r:10deg}
+@media (min-width:1100px){.d1,.d3,.d5,.d6,.d8{left:3%}.d2,.d4,.d7,.d9{right:3%}.dr{--z:120px}.d2,.d5{--z:150px}}
+@media (max-width:600px){.dr{width:calc(var(--z,84px)*.72);height:calc(var(--z,84px)*.72)}}
+@supports (animation-timeline:view()){
+.dr{animation:drift linear both;animation-timeline:view();animation-range:cover}
+@keyframes drift{from{transform:translateY(160px)}to{transform:translateY(-160px)}}
+.js .row.rv,.js .fnd.rv,.js .sup.rv,.js .inv.rv,.js .india.rv,.js .wl.rv{opacity:1;transform:none;transition:none;animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 32%}
+@keyframes grow{from{opacity:.2;transform:translateY(60px) scale(.9)}to{opacity:1;transform:none}}
+.row .vis{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+@keyframes settle{from{transform:scale(.9) rotate(-2deg)}to{transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.dr,.dr i,.row .vis{animation:none!important}.js .row.rv,.js .fnd.rv,.js .sup.rv,.js .inv.rv,.js .india.rv{animation:none!important;opacity:1;transform:none}}

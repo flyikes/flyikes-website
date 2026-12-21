@@ -1,4 +1,4 @@
-@font-face{font-family:Display;src:url(display.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Display;src:url(jakarta.woff2) format("woff2");font-weight:400 800;font-display:swap}
 @font-face{font-family:Jakarta;src:url(jakarta.woff2) format("woff2");font-weight:400 800;font-display:swap}
 :root{--bg:#0C0828;--green:#01CE50;--pink:#FF2E86;--ink:#140F2E;--w80:rgba(255,255,255,.82);--w60:rgba(255,255,255,.62);--line:rgba(255,255,255,.14);--ease:cubic-bezier(.2,.8,.2,1);--r:44px}
 *,*::before,*::after{box-sizing:border-box}
@@ -1182,3 +1182,6 @@ main{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.mus.fab::after{animation:none}}
 /* r40: no mist anywhere */
 .mist{display:none}
+/* r41: clean upright letters everywhere: heading font is now Plus Jakarta Sans ExtraBold, nothing italic or slanted */
+.disp,.vbig,.hero h1{letter-spacing:-.025em}
+em,i,cite,.vg,.hl{font-style:normal}

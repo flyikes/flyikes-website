@@ -930,3 +930,4 @@ img.mav{object-fit:cover;padding:0;background:#f6e9f3;display:block}
 img.pav{object-fit:cover;background:#2a1f2a;border:2px solid rgba(255,255,255,.85)}
 @media (max-width:600px){.sup,.wl{margin-top:0!important}}
 .lion{margin-bottom:18px}
+img.pav{padding:0;display:block;border-radius:50%}.stage .fl>img.pav{width:var(--s);height:var(--s)}

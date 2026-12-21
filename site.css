@@ -1083,3 +1083,16 @@ main{overflow-x:clip}
 .trl-w3{animation-fill-mode:forwards}
 }
 @media (prefers-reduced-motion:reduce){.trl-w{transform:none}}
+/* r32: no weather look. Hero gets a moving game grid floor; trailer blends into the sections around it */
+.grid3d{position:absolute;left:0;right:0;bottom:0;height:52%;overflow:hidden;pointer-events:none;z-index:0;perspective:300px;-webkit-mask:linear-gradient(to top,#000 20%,transparent 92%);mask:linear-gradient(to top,#000 20%,transparent 92%)}
+.grid3d i{position:absolute;left:-60%;right:-60%;top:0;height:260%;transform-origin:50% 0;transform:rotateX(64deg) translateY(-56px);background:linear-gradient(90deg,rgba(255,0,122,.42) 1.5px,transparent 1.5px) 0 0/56px 56px,linear-gradient(0deg,rgba(255,100,16,.38) 1.5px,transparent 1.5px) 0 0/56px 56px;animation:gmove 1.6s linear infinite;will-change:transform}
+.grid3d::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#FF007A 30%,#FF8A00 70%,transparent);box-shadow:0 0 24px 4px rgba(255,0,122,.45);z-index:1}
+@keyframes gmove{to{transform:rotateX(64deg) translateY(0)}}
+@media (prefers-reduced-motion:reduce){.grid3d i{animation:none}}
+.trl{background:transparent}
+.trl-pin{background:#000}
+.trl::before,.trl::after{content:"";position:absolute;left:0;right:0;height:28vh;z-index:5;pointer-events:none}
+.trl::before{top:0;background:linear-gradient(180deg,#150F15,rgba(21,15,21,0))}
+.trl::after{bottom:0;background:linear-gradient(0deg,#150F15,rgba(21,15,21,0))}
+.trl-w{font-size:clamp(52px,15vw,240px)}
+@supports (animation-timeline:view()){@keyframes tw3{0%{transform:scale(2.2)}55%,100%{transform:scale(1)}}}

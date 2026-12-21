@@ -881,3 +881,18 @@ body{background:#0D0C0F linear-gradient(180deg,#0B0B0D 0%,#140F15 8%,#21101D 20%
 @keyframes fly{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-14px) rotate(calc(var(--r) * -.5))}}
 @media (max-width:600px){.bird{width:118px;top:-92px}.sup,.wl{margin-top:84px}}
 @media (prefers-reduced-motion:reduce){.bird{animation:none}}
+/* r20: Flyikes mascots (from the founder's sheet) as avatars, India lion, and a gang marquee */
+img.mav{object-fit:cover;padding:0;background:#f6e9f3;display:block}
+.stage .fl>img.mav{width:var(--s);height:var(--s)}
+.crowd img.mav{border-radius:50%}
+.lnimg{display:block;border-radius:30%;object-fit:cover;box-shadow:0 18px 34px -14px rgba(255,0,122,.6),0 0 0 3px rgba(255,255,255,.85)}
+.gang{margin:56px calc(50% - 50vw) 0;display:grid;gap:14px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.gtrack{display:flex;gap:14px;width:max-content;margin:0;padding:0;list-style:none;animation:gscroll 48s linear infinite}
+.gtrack:nth-child(2){animation-direction:reverse;animation-duration:56s}
+.gtrack li{flex:none}
+.gm{display:block;width:120px;height:120px;border-radius:30px;object-fit:cover;box-shadow:0 14px 30px -16px rgba(0,0,0,.7);transition:transform .3s cubic-bezier(.2,.9,.25,1.3)}
+.gtrack li:nth-child(odd) .gm{transform:rotate(-4deg)}.gtrack li:nth-child(even) .gm{transform:rotate(4deg)}
+.gang:hover .gtrack{animation-play-state:paused}
+@keyframes gscroll{to{transform:translateX(-50%)}}
+@media (max-width:600px){.gang{margin-top:40px;gap:10px}.gtrack{gap:10px}.gm{width:84px;height:84px;border-radius:22px}}
+@media (prefers-reduced-motion:reduce){.gtrack{animation:none}}

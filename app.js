@@ -2,7 +2,7 @@
 "use strict";
 var d=document,h=d.documentElement;h.classList.add('js');
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var V='202612211204';
+var V='202612211205';
 
 /* header turns solid after the top */
 var top=d.querySelector('.top'),tk=false;
@@ -139,6 +139,7 @@ if(on){v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){});b.setAtt
 
 /* r27 hi-tech: magnetic buttons on mouse devices */
 (function(){
+var dk=document.querySelector('.deck');if(dk&&matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var hero=document.querySelector('.hero');hero.addEventListener('pointermove',function(e){var r=dk.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;dk.style.setProperty('--ry',(x*14).toFixed(2)+'deg');dk.style.setProperty('--rx',(-y*10).toFixed(2)+'deg');});hero.addEventListener('pointerleave',function(){dk.style.setProperty('--ry','0deg');dk.style.setProperty('--rx','0deg');});}
 if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){[].forEach.call(document.querySelectorAll('.btn,.paybtn'),function(b){
 b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();var x=(e.clientX-r.left-r.width/2)*.25,y=(e.clientY-r.top-r.height/2)*.35;b.style.transform='translate('+x+'px,'+y+'px)';});
 b.addEventListener('pointerleave',function(){b.style.transform='';});});}})();

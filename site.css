@@ -1110,3 +1110,45 @@ main{overflow-x:clip}
 .grid3d i{animation-duration:2.4s}
 .trl-hearts .th:nth-child(n+4){display:none}
 }
+/* r34 redesign: hero is a live feed card deck (game card fan + social HUD), sections flow as one */
+.deck{position:relative;width:min(320px,66vw);aspect-ratio:9/16;justify-self:center;margin:8px auto 0;perspective:1000px;--rx:0deg;--ry:0deg}
+.deck::before{content:"";position:absolute;inset:-14% -46%;background:radial-gradient(closest-side,rgba(255,0,122,.34),rgba(255,100,16,.14) 55%,transparent);pointer-events:none}
+.dk{position:absolute;inset:0;margin:0;border-radius:26px;overflow:hidden;background:#151017;box-shadow:0 34px 60px -24px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.1)}
+.dk img,.dk video{display:block;width:100%;height:100%;object-fit:cover}
+.dk-l,.dk-r{animation:fanl .9s cubic-bezier(.2,.8,.2,1) .15s both}
+.dk-l{transform:translateX(-50%) rotate(-10deg) scale(.8)}
+.dk-r{transform:translateX(50%) rotate(10deg) scale(.8);animation-name:fanr}
+.dk-l::after,.dk-r::after{content:"";position:absolute;inset:0;background:rgba(14,10,16,.5)}
+@keyframes fanl{from{transform:scale(.8)}}
+@keyframes fanr{from{transform:scale(.8)}}
+.dk-m{z-index:2;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out;box-shadow:0 40px 70px -26px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.14),0 0 0 6px rgba(255,0,122,.12)}
+.hud{position:absolute;inset:0;padding:12px;display:flex;flex-direction:column;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 24%,transparent 58%,rgba(0,0,0,.66))}
+.hb{display:flex;gap:4px}
+.hb i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.hb b{display:block;height:100%;background:#fff;transform-origin:0 50%;animation:hbp 6s linear infinite}
+@keyframes hbp{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hp{display:flex;align-items:center;gap:8px;margin-top:10px;font:700 14px/1 Jakarta,sans-serif}
+.hr{width:34px;height:34px;border-radius:50%;padding:2px;background:linear-gradient(135deg,#FF007A,#FF8A00);flex:none}
+.hr img{display:block;width:100%;height:100%;border-radius:50%;border:2px solid #151017;background:#fff}
+.hlive{font:800 10px/1 Jakarta,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#FF2D55;padding:4px 7px;border-radius:6px}
+.ha{position:absolute;right:10px;bottom:88px;display:flex;flex-direction:column;gap:12px}
+.ha span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.38)}
+.ha .ico{width:21px;height:21px}
+.ha .lk{color:#FF2D6F;animation:pop 2.6s ease-in-out infinite}
+@keyframes pop{0%,72%,100%{transform:scale(1)}82%{transform:scale(1.22)}}
+.hc{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:72%}
+.hcb{font:600 13px/1.2 Jakarta,sans-serif;padding:8px 12px;border-radius:16px 16px 16px 4px;background:rgba(30,26,34,.88);animation:bub .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:1s}
+.hcb.me{background:linear-gradient(90deg,#FF007A,#FF6410);border-radius:16px 16px 4px 16px;animation-delay:1.8s}
+@keyframes bub{from{transform:translateY(10px) scale(.9)}}
+@supports (animation-timeline:view()){
+@keyframes spreadl{to{transform:translateX(-62%) rotate(-14deg) scale(.78)}}
+@keyframes spreadr{to{transform:translateX(62%) rotate(14deg) scale(.78)}}
+.dk-l{animation:spreadl linear both;animation-timeline:view();animation-range:exit 0% exit 60%}
+.dk-r{animation:spreadr linear both;animation-timeline:view();animation-range:exit 0% exit 60%}
+}
+@media (max-width:900px){.deck{order:-1;width:min(250px,60vw);margin:4px auto 12px}.hg{gap:14px}}
+@media (min-width:901px){.deck{width:330px}}
+@media (prefers-reduced-motion:reduce){.dk-l,.dk-r,.hb b,.ha .lk,.hcb{animation:none!important}}
+/* one continuous page: no hard section edges */
+.vision,.end,.sec{background:transparent}
+.vision{padding-top:70px}

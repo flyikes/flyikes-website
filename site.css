@@ -945,3 +945,4 @@ img.pav{padding:0;display:block;border-radius:50%}.stage .fl>img.pav{width:var(-
 .ew2{transform:translateY(40px) rotate(-3deg)}.ew4{transform:translateY(40px) rotate(3deg)}
 .ew3{width:240px;transform:translateY(0)}
 @media (max-width:600px){.end{padding-top:80px}.ewall{gap:10px;margin-top:44px;height:330px}.ew{width:118px;border-radius:20px}.ew3{width:150px}.ew1,.ew5{display:none}.ew2{transform:translateY(46px) rotate(-4deg)}.ew4{transform:translateY(46px) rotate(4deg)}}
+@media (max-width:600px){.ewall{margin-top:24px;height:310px}.endnote{max-width:280px}}

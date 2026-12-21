@@ -2,7 +2,7 @@
 "use strict";
 var d=document,h=d.documentElement;h.classList.add('js');
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var V='202612211135';
+var V='202612211150';
 
 /* header turns solid after the top */
 var top=d.querySelector('.top'),tk=false;
@@ -136,3 +136,10 @@ if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(fu
 [].forEach.call(document.querySelectorAll('.reel .snd'),function(b){b.addEventListener('click',function(){var v=b.parentNode.querySelector('video');var on=v.muted;
 vs.forEach(function(o){o.muted=true;});[].forEach.call(document.querySelectorAll('.reel .snd'),function(x){x.setAttribute('aria-pressed','false');x.setAttribute('aria-label','Turn sound on');});
 if(on){v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){});b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','Turn sound off');}});});})();
+
+/* r27 hi-tech: load the custom WebGL sky after the page is ready; magnetic buttons on mouse devices */
+(function(){function go(){var s=document.createElement('script');s.src='sky.js?v=202612211150';s.defer=true;document.body.appendChild(s);}
+if(document.readyState==='complete')setTimeout(go,600);else addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(go,{timeout:1500});});
+if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){[].forEach.call(document.querySelectorAll('.btn,.paybtn'),function(b){
+b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();var x=(e.clientX-r.left-r.width/2)*.25,y=(e.clientY-r.top-r.height/2)*.35;b.style.transform='translate('+x+'px,'+y+'px)';});
+b.addEventListener('pointerleave',function(){b.style.transform='';});});}})();

@@ -841,3 +841,15 @@ body{background:#0D0C0F linear-gradient(180deg,#0B0B0D 0%,#140F15 8%,#21101D 20%
 .mz{filter:none}
 .mzp{top:-108px;width:120px;height:110px}.mzp .mz{width:120px;height:120px}
 @media (max-width:600px){.mzp{top:-90px;width:100px;height:92px}.mzp .mz{width:100px;height:100px}.sup,.wl{margin-top:60px}}
+/* r19: original cute animated lion with a plain "Made in India" tag (India section) */
+.lion{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.lnsvg{width:96px;height:96px;flex-shrink:0;animation:ltilt 4.5s ease-in-out infinite;transform-origin:50% 90%}
+.lnsvg .lmn{transform-box:view-box;transform-origin:60px 62px;animation:lmane 26s linear infinite}
+.lnsvg .lhd{transform-box:view-box;transform-origin:60px 90px;animation:lnod 3.4s ease-in-out infinite}
+.lnsvg .ley{transform-box:view-box;transform-origin:60px 61px;animation:blink 4.6s infinite}
+.lpill{display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;font-weight:800;font-size:14px;letter-spacing:.02em;color:#171719;background:linear-gradient(90deg,#FFC04D,#FF8A00)}
+@keyframes ltilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes lmane{to{transform:rotate(360deg)}}
+@keyframes lnod{50%{transform:translateY(-2px) scale(1.02)}}
+@media (max-width:600px){.lnsvg{width:80px;height:80px}}
+@media (prefers-reduced-motion:reduce){.lnsvg,.lnsvg *{animation:none!important}}

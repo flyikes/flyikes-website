@@ -853,3 +853,5 @@ body{background:#0D0C0F linear-gradient(180deg,#0B0B0D 0%,#140F15 8%,#21101D 20%
 @keyframes lnod{50%{transform:translateY(-2px) scale(1.02)}}
 @media (max-width:600px){.lnsvg{width:80px;height:80px}}
 @media (prefers-reduced-motion:reduce){.lnsvg,.lnsvg *{animation:none!important}}
+.lnsvg{width:124px;height:124px}
+@media (max-width:600px){.lnsvg{width:104px;height:104px}}

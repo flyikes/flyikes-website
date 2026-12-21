@@ -1182,4 +1182,3 @@ body{background:#08070A}
 @media (max-width:900px){.deck{width:min(230px,58vw);margin:6px auto 70px}}
 @media (min-width:901px){.deck{width:320px;margin-bottom:110px}}
 @media (prefers-reduced-motion:reduce){.silk::before,.dk-m,.dk-m::after,.hero .ht{animation:none!important}.dawn{display:none}}
-@media (max-width:600px){.hero h1{font-size:clamp(40px,11.5vw,50px)}.disp{font-size:clamp(34px,9.5vw,44px)}}

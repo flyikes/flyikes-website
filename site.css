@@ -735,3 +735,21 @@ body{background:#0D0C0F linear-gradient(180deg,#0B0B0D 0%,#140F15 8%,#21101D 20%
 .crowd img{width:72px;height:72px;border-radius:22px}
 }
 @media (max-width:340px){.crowd>:nth-child(2),.crowd>:nth-child(6){display:none}}
+/* r17: clean first look on small phones (Redmi Note 10S ~393px), Discord-style simple header */
+.hero h1 .hw{padding-bottom:.14em;margin-bottom:-.1em}
+@media (max-width:600px){
+.top .wrap{gap:8px;height:62px}
+.brand .wm{height:24px;width:auto}
+.lang{width:40px;height:40px;padding:0;justify-content:center;gap:0}
+.lang .ico{width:20px;height:20px;opacity:1}
+.lang select{position:absolute;inset:0;width:100%;max-width:none;opacity:0;font-size:16px}
+.top .btn.sm{height:40px;padding:0 16px;font-size:14px}
+.hero{padding:86px 0 40px}
+.stage{max-width:260px;margin-bottom:0}
+.stage .f7,.stage .f8,.stage .s3{display:none}
+.hero .badge{margin-bottom:6px}
+.hero h1{font-size:clamp(30px,9vw,40px);line-height:1.06}
+.hero .lead{font-size:16px;line-height:1.55;max-width:34ch;margin-left:auto;margin-right:auto}
+.facts{gap:8px 14px;font-size:14px}
+}
+@media (max-width:380px){.stage{max-width:230px}.brand .wm{height:22px}}

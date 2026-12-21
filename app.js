@@ -2,7 +2,7 @@
 "use strict";
 var d=document,h=d.documentElement;h.classList.add('js');
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var V='202612211130';
+var V='202612211140';
 
 /* header turns solid after the top */
 var top=d.querySelector('.top'),tk=false;
@@ -129,3 +129,10 @@ var cb=b.querySelector('.lchb'),hz=b.querySelector('.lhz'),hs=cb?cb.innerHTML:''
 function burst(n){if(!hz)return;for(var i=0;i<n;i++){var s=document.createElement('span');s.innerHTML=hs;s.style.setProperty('--x',(Math.random()*120-60)+'px');s.style.setProperty('--s',(.7+Math.random()*.8).toFixed(2));s.style.setProperty('--r',(Math.random()*50-25)+'deg');s.style.animationDelay=(i*70)+'ms';s.style.color=['#FF007A','#FF3B35','#FF6410','#FF8A00'][i%4];hz.appendChild(s);setTimeout(function(x){x.remove();},1700+i*70,s);}}
 if(cb){cb.addEventListener('click',function(){cb.classList.remove('beat');void cb.offsetWidth;cb.classList.add('beat');if(!red)burst(7);});if(!red)setInterval(function(){if(on&&document.visibilityState==='visible')burst(3);},4200);}
 })();
+/* r20b reels: play only while visible, tap the speaker for sound */
+(function(){var vs=[].slice.call(document.querySelectorAll('.reel video'));if(!vs.length)return;
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{threshold:.35});vs.forEach(function(v){io.observe(v);});}
+[].forEach.call(document.querySelectorAll('.reel .snd'),function(b){b.addEventListener('click',function(){var v=b.parentNode.querySelector('video');var on=v.muted;
+vs.forEach(function(o){o.muted=true;});[].forEach.call(document.querySelectorAll('.reel .snd'),function(x){x.setAttribute('aria-pressed','false');x.setAttribute('aria-label','Turn sound on');});
+if(on){v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){});b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','Turn sound off');}});});})();

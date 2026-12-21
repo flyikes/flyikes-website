@@ -912,3 +912,14 @@ img.mav{object-fit:cover;padding:0;background:#f6e9f3;display:block}
 .reel:nth-child(odd){transform:rotate(-2deg)}.reel:nth-child(even){transform:rotate(2deg) translateY(18px)}
 .reel.wide{width:auto;height:426px;aspect-ratio:16/9}
 @media (max-width:600px){.rgrid{gap:12px;padding:14px 20px 34px}.reel{width:62vw;max-width:240px;border-radius:20px}.reel.wide{height:min(110vw,426px);width:auto}}
+/* r21 features as clean cards (fake scenes removed), real video in the videos tile */
+.fxg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fxc{position:relative;padding:30px 28px;border-radius:26px;background:linear-gradient(170deg,rgba(255,255,255,.1),rgba(255,255,255,.03) 70%);border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(0,0,0,.6);min-width:0}
+.fxi{display:grid;place-items:center;width:54px;height:54px;border-radius:17px;background:var(--grad);color:#fff;margin-bottom:20px;box-shadow:0 14px 30px -12px rgba(255,0,122,.6)}
+.fxi .ico{width:26px;height:26px}
+.fxh{font-size:clamp(22px,2.4vw,28px);line-height:1.15;font-weight:800;margin:0 0 10px;letter-spacing:-.01em;overflow-wrap:break-word}
+.fxc p{margin:0;color:var(--w80);font-size:16px;line-height:1.55}
+@media (max-width:760px){.fxg{grid-template-columns:minmax(0,1fr);gap:14px}.fxc{padding:24px 22px}}
+.lt-vid .lvw{min-height:200px}
+.lt-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#reels{padding-top:30px}

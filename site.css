@@ -837,3 +837,7 @@ body{background:#0D0C0F linear-gradient(180deg,#0B0B0D 0%,#140F15 8%,#21101D 20%
 @keyframes breathe{50%{transform:scale(1.03,.975)}}
 .mz .wv{transform-box:view-box;transform-origin:92px 70px;animation:wave 1s ease-in-out infinite}
 @keyframes look{0%,30%{transform:translateX(0)}38%,55%{transform:translateX(-3px)}62%,72%{transform:translateX(3px)}80%,100%{transform:translateX(0)}}
+/* r18d: bigger character, paws resting on the card edge, no clipped shadow */
+.mz{filter:none}
+.mzp{top:-108px;width:120px;height:110px}.mzp .mz{width:120px;height:120px}
+@media (max-width:600px){.mzp{top:-90px;width:100px;height:92px}.mzp .mz{width:100px;height:100px}.sup,.wl{margin-top:60px}}

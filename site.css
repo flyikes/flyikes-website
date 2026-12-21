@@ -753,3 +753,17 @@ body{background:#0D0C0F linear-gradient(180deg,#0B0B0D 0%,#140F15 8%,#21101D 20%
 .facts{gap:8px 14px;font-size:14px}
 }
 @media (max-width:380px){.stage{max-width:230px}.brand .wm{height:22px}}
+/* r17b: hero icons sit evenly on the ring (pattern), alternating avatar and icon */
+.stage .f7,.stage .f8{display:none!important}
+.stage{--s:66px}
+.stage .fl{right:auto!important;bottom:auto!important;margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);width:var(--s);height:var(--s);display:grid;place-items:center;opacity:1!important}
+.stage .fl.tile,.stage .fl>.av{width:var(--s);height:var(--s)}
+.stage .fl.tile{border-radius:30%}.stage .fl.tile .ico{width:44%;height:44%}
+.stage .fl>.av{font-size:calc(var(--s)*.4)}
+.stage .f1{left:50%!important;top:8%!important;animation-delay:0s}
+.stage .f2{left:86.4%!important;top:29%!important;animation-delay:-1s}
+.stage .f4{left:86.4%!important;top:71%!important;animation-delay:-2s}
+.stage .f5{left:50%!important;top:92%!important;animation-delay:-3s}
+.stage .f6{left:13.6%!important;top:71%!important;animation-delay:-4s}
+.stage .f3{left:13.6%!important;top:29%!important;animation-delay:-5s}
+@media (max-width:600px){.stage{--s:48px}.hero .badge{margin-top:18px}}

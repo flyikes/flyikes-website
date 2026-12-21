@@ -831,3 +831,9 @@ body{background:#0D0C0F linear-gradient(180deg,#0B0B0D 0%,#140F15 8%,#21101D 20%
 @keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-38deg)}}
 @media (max-width:600px){.mzp{top:-73px;width:84px;height:74px}.mzp .mz{width:84px;height:84px}.mzp-r{right:22px}.mzp-l{left:22px}.sup,.wl{margin-top:44px}}
 @media (prefers-reduced-motion:reduce){.mz,.mz *{animation:none!important}}
+/* r18c: modern cute character: soft 3D body, glossy eyes, breathing, blink, look around */
+.mz{filter:drop-shadow(0 10px 14px rgba(255,0,122,.35))}
+.mz .bd{transform-box:view-box;transform-origin:60px 104px;animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.03,.975)}}
+.mz .wv{transform-box:view-box;transform-origin:92px 70px;animation:wave 1s ease-in-out infinite}
+@keyframes look{0%,30%{transform:translateX(0)}38%,55%{transform:translateX(-3px)}62%,72%{transform:translateX(3px)}80%,100%{transform:translateX(0)}}

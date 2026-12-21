@@ -14,10 +14,10 @@ var fs='precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;'+
 'vec2 q=vec2(fb(p*1.6+tt),fb(p*1.6-tt+3.1));'+
 'float f=fb(p*1.3+q*2.2+vec2(tt*1.6,-tt));'+
 'vec3 pink=vec3(1.,0.,.48),coral=vec3(1.,.23,.21),orng=vec3(1.,.54,0.);'+
-'vec3 col=mix(pink,coral,smoothstep(.2,.7,q.x));col=mix(col,orng,smoothstep(.45,.95,f));'+
-'float glow=smoothstep(.35,1.05,f)*(1.-smoothstep(.2,1.25,length(p*vec2(.8,1.1))));'+
-'float lines=smoothstep(.985,1.,sin((p.y+f*.6)*42.+t*.8))*0.18*glow;'+
-'gl_FragColor=vec4(col*(glow*.85+lines),glow*.75+lines);}';
+'vec3 col=mix(pink,coral,smoothstep(.3,.65,q.x));col=mix(col,orng,smoothstep(.5,.8,f));'+
+'float glow=smoothstep(.28,.72,f)*(1.-smoothstep(.35,1.5,length(p*vec2(.7,.9))));'+
+'float lines=smoothstep(.985,1.,sin((p.y+f*.6)*42.+t*.8))*.5*glow;'+
+'gl_FragColor=vec4(min(col+lines,1.),clamp(glow*.5+lines*.6,0.,.62));}';
 function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null;}
 var v=sh(gl.VERTEX_SHADER,vs),f=sh(gl.FRAGMENT_SHADER,fs);if(!v||!f)return;
 var pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;

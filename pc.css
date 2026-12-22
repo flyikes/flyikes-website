@@ -55,4 +55,3 @@ img{display:block;max-width:100%;height:auto}
 .cp{margin-top:56px;font-size:14px;color:rgba(255,255,255,.55)}
 @media (min-width:720px){.grid{grid-template-columns:1fr 1fr}.cols{grid-template-columns:repeat(3,1fr)}.blk{padding:96px 24px}.wht .in{padding:96px 24px}.bar{padding:0 24px}}
 .ph.pt{max-width:320px}.ph.pt img{aspect-ratio:4/5;object-position:center 30%}
-@media (min-width:720px){.cols{grid-template-columns:repeat(4,1fr);max-width:900px}}

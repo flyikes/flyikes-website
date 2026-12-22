@@ -1192,3 +1192,26 @@ em,i,cite,.vg,.hl{font-style:normal}
 .facts li{flex-direction:column;justify-content:flex-start;gap:6px;text-align:center;line-height:1.3;font-size:13.5px}
 .facts li .ico{width:20px;height:20px}
 .india .lion{display:none}
+/* r43: highlights row (Instagram style) and social actions on Flits */
+.hlr{margin:10px auto 0;max-width:1100px}
+.hlr-in{display:flex;gap:16px;justify-content:center;padding:6px 16px 4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hlr-in::-webkit-scrollbar{display:none}
+.hli{flex:none;display:flex;flex-direction:column;align-items:center;gap:7px;width:66px;color:#fff;text-decoration:none}
+.hlc{width:62px;height:62px;border-radius:50%;padding:2.5px;background:linear-gradient(135deg,#FF007A,#FF3B35 45%,#FF8A00);display:grid;place-items:center;transition:transform .2s}
+.hlc>img,.hlc>.ico{width:100%;height:100%;border-radius:50%;border:3px solid #120E14;background:#1F1923;box-sizing:border-box;object-fit:cover}
+.hlc>.ico{padding:15px;color:#fff}
+.hli:active .hlc{transform:scale(.94)}
+.hll{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.85);line-height:1}
+@media (max-width:520px){.hlr-in{justify-content:flex-start;gap:14px}}
+.reel{overflow:hidden}
+.rhud{position:absolute;right:10px;bottom:16px;display:flex;flex-direction:column;gap:12px;z-index:2}
+.rh{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.4);color:#fff;cursor:pointer}
+.rh .ico{width:20px;height:20px}
+.reel.liked .rlk{color:#FF2D6F}.reel.liked .rlk .ico{fill:currentColor}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.45));pointer-events:none;z-index:1;border-radius:inherit}
+.rpop{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;color:#FF2D6F;z-index:3;pointer-events:none;transform:scale(0)}
+.rpop .ico{width:100%;height:100%;filter:drop-shadow(0 6px 18px rgba(255,0,122,.55))}
+.reel.pop .rpop{animation:rpop .85s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes rpop{0%{transform:scale(0)}25%{transform:scale(1.15)}45%{transform:scale(.95)}70%{transform:scale(1)}100%{transform:scale(0)}}
+.reel.pop .rlk{animation:pop .5s ease-out}
+@media (prefers-reduced-motion:reduce){.reel.pop .rpop{animation:none;transform:none;opacity:0}}

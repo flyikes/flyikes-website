@@ -2,7 +2,7 @@
 "use strict";
 var d=document,h=d.documentElement;h.classList.add('js');
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var V='202612221302';
+var V='202612221303';
 
 /* header turns solid after the top */
 var top=d.querySelector('.top'),tk=false;
@@ -146,3 +146,8 @@ b.addEventListener('pointerleave',function(){b.style.transform='';});});}})();
 
 /* r37: tap-to-play background music (browsers block sound without a tap) */
 (function(){var b=document.querySelector('.mus');if(!b)return;var a=null;function set(on){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'Pause music':'Play music');}b.addEventListener('click',function(){if(!a){a=new Audio('music.mp3?v=1');a.loop=true;a.volume=.55;a.addEventListener('pause',function(){set(false);});a.addEventListener('play',function(){set(true);});}if(a.paused){var p=a.play();if(p&&p.catch)p.catch(function(){set(false);});}else a.pause();});document.addEventListener('visibilitychange',function(){if(document.hidden&&a&&!a.paused)a.pause();});})();
+/* r43: Instagram-like likes on Flits: double tap a video or tap the heart */
+(function(){[].forEach.call(document.querySelectorAll('.rgrid .reel'),function(r){var last=0,t=null;
+function like(){r.classList.add('liked');r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop');clearTimeout(t);t=setTimeout(function(){r.classList.remove('pop');},900);}
+r.addEventListener('click',function(e){var now=Date.now();if(e.target.closest('.rlk')){if(r.classList.contains('liked'))r.classList.remove('liked');else like();last=0;return;}if(now-last<320){like();last=0;}else last=now;});
+r.addEventListener('dblclick',function(e){e.preventDefault();});});})();

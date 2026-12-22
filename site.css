@@ -1215,3 +1215,29 @@ em,i,cite,.vg,.hl{font-style:normal}
 @keyframes rpop{0%{transform:scale(0)}25%{transform:scale(1.15)}45%{transform:scale(.95)}70%{transform:scale(1)}100%{transform:scale(0)}}
 .reel.pop .rlk{animation:pop .5s ease-out}
 @media (prefers-reduced-motion:reduce){.reel.pop .rpop{animation:none;transform:none;opacity:0}}
+/* r44: one size system (the 9 fixes Praveen asked for) */
+/* 1. every section heading the same size */
+main h2.disp,main .vbig,.big .say{font-size:clamp(32px,4.4vw,56px)!important;line-height:1.06!important;letter-spacing:-.01em}
+/* 7. every sub line the same size as the first-screen text */
+.hero .lead,main .sub,main .vsub,.big>p:not(.say),.india .txt>p,.fnd p[data-t^="fdP"],.wl>p,.sup .txt>p,.inv .txt>p{font-size:clamp(16px,1.35vw,19px)!important;line-height:1.6!important}
+/* 2. the wide video card the same size as the others */
+.rgrid .reel.wide{width:240px;height:380px;aspect-ratio:auto}
+@media (max-width:600px){.rgrid .reel.wide{width:200px;height:310px}}
+.rgrid .reel video{width:100%;height:100%;object-fit:cover}
+/* 3. round buttons and round icons the same size */
+.ha span,.rh{width:40px;height:40px}.ha .ico,.rh .ico{width:20px;height:20px}
+.lcav,.lchb{width:68px!important;height:68px!important}
+@media (max-width:600px){.lcav,.lchb{width:58px!important;height:58px!important}}
+/* 4. the same space between all sections */
+main>section:not(.hero){padding-top:64px!important;padding-bottom:64px!important}
+main>section.end{padding-bottom:0!important}
+@media (min-width:901px){main>section:not(.hero){padding-top:96px!important;padding-bottom:96px!important}main>section.end{padding-bottom:0!important}}
+/* 6. all cards with the same rounded corners */
+.lt,.big,.row.india,.fnd,.wl,.sup,.inv,.pc,.pay{border-radius:28px!important}
+@media (max-width:600px){.lt,.big,.row.india,.fnd,.wl,.sup,.inv,.pc,.pay{border-radius:24px!important}}
+/* 5. hero side card stays inside the screen on laptops */
+@media (min-width:901px){.dk-l{transform:translateX(-36%) rotate(-10deg) scale(.8)}.dk-r{transform:translateX(36%) rotate(10deg) scale(.8)}}
+/* 8. last button as wide as the others on phones */
+@media (max-width:600px){.end .btn{display:flex;width:100%;justify-content:center;box-sizing:border-box}}
+/* 9. UPI ID in the site font */
+.upi code{font-family:Jakarta,system-ui,sans-serif!important;font-weight:700;letter-spacing:0}

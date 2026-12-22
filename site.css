@@ -1187,7 +1187,7 @@ main{overflow-x:clip}
 em,i,cite,.vg,.hl{font-style:normal}
 /* r42: the 4 fixes Praveen picked */
 .rgrid .reel{animation:none!important;transform:none!important}
-.lscr.lmix{opacity:1}
+.lscr.lmix{opacity:1;font-family:inherit;letter-spacing:inherit}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:520px;width:100%;padding:0 16px;box-sizing:border-box}
 .facts li{flex-direction:column;justify-content:flex-start;gap:6px;text-align:center;line-height:1.3;font-size:13.5px}
 .facts li .ico{width:20px;height:20px}

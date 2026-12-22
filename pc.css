@@ -15,7 +15,8 @@ img{display:block;max-width:100%;height:auto}
 .bt{justify-self:center;display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:17px}
 .bt img{border-radius:7px}
 .hero{position:relative;min-height:calc(100svh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 24px 96px;text-align:center;overflow:hidden}
-.hbg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,15,.45),rgba(13,12,15,.62) 60%,#0D0C0F),url(pc/hero.webp) center/cover no-repeat;transform:scale(1.06)}
+.hbg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,15,.55),rgba(13,12,15,.5) 40%,rgba(13,12,15,.78) 78%,#0D0C0F),url(pc/hero-p.webp) center 30%/cover no-repeat;transform:scale(1.04)}
+@media (min-width:720px){.hbg{background:linear-gradient(180deg,rgba(13,12,15,.6),rgba(13,12,15,.55) 45%,rgba(13,12,15,.82) 80%,#0D0C0F),url(pc/hero.webp) center/cover no-repeat}}
 .hero h1{position:relative;font-weight:800;text-transform:uppercase;font-size:clamp(44px,8vw,96px);line-height:1.04;letter-spacing:-.01em;max-width:11ch}
 .g{background:linear-gradient(90deg,#FF007A,#FF3B35 45%,#FF8A00);-webkit-background-clip:text;background-clip:text;color:transparent}
 .down{position:absolute;bottom:32px;left:50%;margin-left:-26px;width:52px;height:52px;border-radius:999px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);animation:bob 2.2s ease-in-out infinite}

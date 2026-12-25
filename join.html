@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'">
+<title>You're invited to Flyikes</title>
+<meta name="theme-color" content="#0D0C0F">
+<link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="preload" href="jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="join.css?v=1">
+</head>
+<body>
+<header class="jb"><a class="jl" href="/"><img src="logo-64.webp?v=2" width="30" height="30" alt=""><img src="wordmark.webp" width="82" height="28" alt="Flyikes"></a></header>
+<main class="jm">
+  <section class="card" id="ok" hidden>
+    <div class="av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg></div>
+    <h1 id="title">You're invited to Flyikes</h1>
+    <p class="sub">Chat, class notes and campus plans with your people, all in one place. No phone number needed.</p>
+    <p class="exp" id="exp" hidden></p>
+    <a class="btn pri" id="open" href="/">Open Flyikes</a>
+    <div class="code">
+      <label for="code">Your invite code</label>
+      <div class="cbox"><input id="code" readonly spellcheck="false" autocomplete="off"><button class="btn cp" id="copy" type="button">Copy code</button></div>
+      <p class="hint" id="hint" role="status" aria-live="polite"></p>
+    </div>
+    <a class="btn out" href="/#waitlist">Get the app</a>
+    <ol class="steps">
+      <li><span>1</span>Get Flyikes on your phone, if you don't have it yet.</li>
+      <li><span>2</span>Tap <b>Copy code</b> above.</li>
+      <li><span>3</span>In Flyikes, go to Calls, Flock, Add a friend, Enter a code, and paste it.</li>
+    </ol>
+    <p class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Your invite code stays on your phone. This page doesn't send it anywhere.</p>
+  </section>
+  <section class="card" id="bad" hidden>
+    <div class="av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/><path d="M4 4l16 16"/></svg></div>
+    <h1 id="btitle">This invite link isn't complete</h1>
+    <p class="sub" id="bsub">Part of the link may have been cut off. Ask your friend to send the invite again.</p>
+    <a class="btn pri" href="/">Explore Flyikes</a>
+    <a class="btn out" href="/#waitlist">Get the app</a>
+  </section>
+  <noscript><section class="card"><h1>You're invited to Flyikes</h1><p class="sub">Please turn on JavaScript to see your invite, or open the link in the Flyikes app.</p></section></noscript>
+</main>
+<script src="join.js?v=1"></script>
+</body>
+</html>

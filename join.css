@@ -27,6 +27,7 @@ h1{font-size:clamp(24px,6.4vw,30px);line-height:1.2;font-weight:800;letter-spaci
 .hint{min-height:20px;margin:8px 4px 0;font-size:14px;color:rgba(255,255,255,.75)}
 .steps{list-style:none;margin-top:24px;display:grid;gap:12px;text-align:left}
 .steps li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:rgba(255,255,255,.85)}
+.steps p{padding-top:3px}
 .steps span{flex:none;width:28px;height:28px;border-radius:999px;display:grid;place-items:center;font-size:14px;font-weight:700;background:rgba(255,255,255,.1);color:#fff}
 .safe{margin-top:24px;display:flex;gap:8px;align-items:flex-start;justify-content:center;font-size:13px;color:rgba(255,255,255,.6);text-align:left}
 .safe svg{width:18px;height:18px;flex:none;margin-top:1px}

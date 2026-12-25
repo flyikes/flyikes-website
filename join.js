@@ -1,9 +1,9 @@
 (function(){
   'use strict';
-  var PRE='shantora:circle:';
+  var PRE='flyikes:circle:';
   var raw=(location.hash||'').slice(1).replace(/\s+/g,'');
   try{raw=decodeURIComponent(raw);}catch(e){}
-  var m=/^(?:shantora:circle:|flyikes:circle:)?([A-Za-z0-9_-]{20,600})$/.exec(raw);
+  var m=/^(?:flyikes:circle:)?([A-Za-z0-9_-]{20,600})$/.exec(raw);
   var $=function(i){return document.getElementById(i);};
   if(!m){$('bad').hidden=false;return;}
   var key=m[1], code=PRE+key;
